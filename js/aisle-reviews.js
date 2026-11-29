@@ -5,6 +5,21 @@
 (function () {
   'use strict';
 
+  /* The next-page link must point at this site's API, as /api/v1/… or as index.php?page=api&path=v1/… with friendly URLs off. */
+  function sameApi(c, url) {
+    try {
+      var a = new URL(url, location.href);
+      var b = new URL(c.url, location.href);
+      if (a.origin !== b.origin) return false;
+      var base = b.searchParams.getAll('path').pop();
+      if (base === undefined) return a.pathname.indexOf(b.pathname.replace(/\/+$/, '') + '/') === 0;
+      /* PHP reads the last of repeated parameters. */
+      var path = a.searchParams.getAll('path').pop() || '';
+      return a.pathname === b.pathname && a.searchParams.getAll('page').pop() === 'api' && path.indexOf(base.replace(/\/+$/, '') + '/') === 0;
+    } catch (e) { return false; }
+  }
+  window.aisleReviewsSameApi = sameApi;
+
   var root = document.querySelector('[data-reviews]');
   if (!root) return;
 
@@ -34,14 +49,6 @@
     if (json) h['Content-Type'] = 'application/json';
     if (c.header && c.token) h[c.header] = c.token;
     return h;
-  }
-
-  function sameApi(c, url) {
-    try {
-      var a = new URL(url, location.href);
-      var b = new URL(c.url, location.href);
-      return a.origin === b.origin && a.pathname.indexOf(b.pathname.replace(/\/+$/, '') + '/') === 0;
-    } catch (e) { return false; }
   }
 
   function starRow(n) {
