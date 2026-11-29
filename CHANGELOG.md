@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.2
+
+### Fixed
+- Checkout with scripts off no longer puts your address in the page address, and Place order waits for the checkout script.
+- The total includes the payment method's fee before you can place the order.
+- An item added while the cart was being priced is no longer dropped.
+- The cart is cleared when another account signs in on the same browser.
+- Show more reviews works with friendly URLs off.
+- Date and date range specifications show as dates, without a PHP warning.
+
 ## 1.4.1
 
 ### Changed

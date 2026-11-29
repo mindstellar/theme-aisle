@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Aisle 1.4.1\n"
+"Project-Id-Version: Aisle 1.4.2\n"
 "Report-Msgid-Bugs-To: https://github.com/mindstellar/theme-aisle/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -49,7 +49,7 @@ msgid_plural "%d stars"
 msgstr[0] "%d star"
 msgstr[1] "%d stars"
 
-#: common/card.php:114
+#: common/card.php:186
 #: common/product/buy.php:25
 #: common/product/buy.php:54
 msgid "%d%% off"
@@ -93,7 +93,7 @@ msgstr "A product I choose"
 msgid "A score and up to three customer quotes."
 msgstr "A score and up to three customer quotes."
 
-#: functions.php:763
+#: functions.php:770
 msgid "A short line about the shop, under the logo."
 msgstr "A short line about the shop, under the logo."
 
@@ -112,7 +112,7 @@ msgid "Add %s more for free delivery"
 msgstr "Add %s more for free delivery"
 
 #: cart/module.php:105
-#: common/card.php:96
+#: common/card.php:168
 #: common/product/buy.php:132
 #: common/product/buy.php:167
 msgid "Add to cart"
@@ -127,7 +127,7 @@ msgstr "Added"
 msgid "Address"
 msgstr "Address"
 
-#: functions.php:701
+#: functions.php:708
 msgid "Aisle"
 msgstr "Aisle"
 
@@ -147,7 +147,7 @@ msgstr "All your orders"
 msgid "Already set"
 msgstr "Already set"
 
-#: functions.php:750
+#: functions.php:757
 msgid "Announcement bar"
 msgstr "Announcement bar"
 
@@ -188,11 +188,11 @@ msgstr "Back to the shop"
 msgid "Banner"
 msgstr "Banner"
 
-#: functions.php:681
+#: functions.php:688
 msgid "Below the footer links."
 msgstr "Below the footer links."
 
-#: functions.php:717
+#: functions.php:724
 msgid "Brand colour"
 msgstr "Brand colour"
 
@@ -202,7 +202,7 @@ msgstr "Brand colour"
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
-#: functions.php:731
+#: functions.php:738
 msgid "Bricolage + Figtree (default)"
 msgstr "Bricolage + Figtree (default)"
 
@@ -246,7 +246,7 @@ msgstr "Cash"
 msgid "Cash on delivery available"
 msgstr "Cash on delivery available"
 
-#: functions.php:755
+#: functions.php:762
 msgid "Catalogue"
 msgstr "Catalogue"
 
@@ -292,7 +292,7 @@ msgstr "Choose a category"
 msgid "Choose a star rating or write a review"
 msgstr "Choose a star rating or write a review"
 
-#: common/card.php:99
+#: common/card.php:171
 msgid "Choose options"
 msgstr "Choose options"
 
@@ -327,7 +327,7 @@ msgstr "Close filters"
 
 #: common/header.php:52
 #: common/menu.php:18
-#: functions.php:706
+#: functions.php:713
 msgid "Colour scheme"
 msgstr "Colour scheme"
 
@@ -378,7 +378,7 @@ msgid "Credit note %1$s, %2$s"
 msgstr "Credit note %1$s, %2$s"
 
 #: common/menu.php:21
-#: functions.php:710
+#: functions.php:717
 msgid "Dark"
 msgstr "Dark"
 
@@ -411,7 +411,7 @@ msgstr "Delivery address"
 msgid "Delivery is worked out at checkout."
 msgstr "Delivery is worked out at checkout."
 
-#: common/product/details.php:30
+#: common/product/details.php:46
 msgid "Details"
 msgstr "Details"
 
@@ -478,33 +478,33 @@ msgstr "File"
 msgid "Filters"
 msgstr "Filters"
 
-#: functions.php:758
+#: functions.php:765
 msgid "Filters by option"
 msgstr "Filters by option"
 
-#: functions.php:708
+#: functions.php:715
 msgid "Follow the visitor's device"
 msgstr "Follow the visitor's device"
 
-#: functions.php:729
+#: functions.php:736
 msgid "Fonts"
 msgstr "Fonts"
 
-#: functions.php:680
-#: functions.php:762
+#: functions.php:687
+#: functions.php:769
 #: sections.php:448
 msgid "Footer"
 msgstr "Footer"
 
-#: functions.php:763
+#: functions.php:770
 msgid "Footer note"
 msgstr "Footer note"
 
-#: functions.php:721
+#: functions.php:728
 msgid "Forest"
 msgstr "Forest"
 
-#: functions.php:732
+#: functions.php:739
 msgid "Fraunces + Inter"
 msgstr "Fraunces + Inter"
 
@@ -517,7 +517,8 @@ msgstr "Free"
 msgid "Free delivery on orders over %s"
 msgstr "Free delivery on orders over %s"
 
-#: common/card.php:111
+#: common/card.php:183
+#: common/card.php:58
 #: common/chips.php:21
 msgid "From %s"
 msgstr "From %s"
@@ -526,7 +527,7 @@ msgstr "From %s"
 msgid "Full name"
 msgstr "Full name"
 
-#: functions.php:816
+#: functions.php:823
 msgid "Full width"
 msgstr "Full width"
 
@@ -576,7 +577,7 @@ msgstr "Home"
 msgid "Home page"
 msgstr "Home page"
 
-#: functions.php:684
+#: functions.php:691
 msgid "Home page sections"
 msgstr "Home page sections"
 
@@ -626,7 +627,7 @@ msgstr "Keep shopping"
 msgid "Language"
 msgstr "Language"
 
-#: functions.php:745
+#: functions.php:752
 msgid "Large"
 msgstr "Large"
 
@@ -644,7 +645,7 @@ msgid "Less"
 msgstr "Less"
 
 #: common/menu.php:20
-#: functions.php:709
+#: functions.php:716
 msgid "Light"
 msgstr "Light"
 
@@ -668,23 +669,23 @@ msgstr "Listing number"
 msgid "Listing number for the card (0 shows the first deal)"
 msgstr "Listing number for the card (0 shows the first deal)"
 
-#: functions.php:738
+#: functions.php:745
 msgid "Logo"
 msgstr "Logo"
 
-#: functions.php:744
+#: functions.php:751
 msgid "Logo height"
 msgstr "Logo height"
 
-#: functions.php:740
+#: functions.php:747
 msgid "Logo on dark"
 msgstr "Logo on dark"
 
-#: functions.php:703
+#: functions.php:710
 msgid "Look"
 msgstr "Look"
 
-#: functions.php:722
+#: functions.php:729
 msgid "Marigold"
 msgstr "Marigold"
 
@@ -692,7 +693,7 @@ msgstr "Marigold"
 msgid "Max"
 msgstr "Max"
 
-#: functions.php:745
+#: functions.php:752
 msgid "Medium"
 msgstr "Medium"
 
@@ -766,7 +767,7 @@ msgstr "Nothing saved yet."
 msgid "Notify me when it is back"
 msgstr "Notify me when it is back"
 
-#: functions.php:720
+#: functions.php:727
 msgid "Ocean"
 msgstr "Ocean"
 
@@ -795,7 +796,7 @@ msgstr "On the way"
 msgid "One category"
 msgstr "One category"
 
-#: functions.php:759
+#: functions.php:766
 msgid ""
 "One line per option, with its values after a colon. Example: Colour: "
 "Sunflower, Cherry, Navy"
@@ -807,13 +808,13 @@ msgstr ""
 msgid "One product with a heading and a few words beside it."
 msgstr "One product with a heading and a few words beside it."
 
-#: functions.php:751
+#: functions.php:758
 msgid "One short line above the header. Leave empty to hide the bar."
 msgstr "One short line above the header. Leave empty to hide the bar."
 
 #: cart/checkout.php:72
 #: cart/module.php:109
-#: common/card.php:121
+#: common/card.php:193
 #: common/product/buy.php:117
 #: common/product/buy.php:23
 msgid "Only %d left"
@@ -824,7 +825,7 @@ msgstr "Only %d left"
 msgid "Only %d left in %s"
 msgstr "Only %d left in %s"
 
-#: functions.php:740
+#: functions.php:747
 msgid "Optional. Used when the dark scheme is on."
 msgstr "Optional. Used when the dark scheme is on."
 
@@ -852,7 +853,7 @@ msgstr "Order summary"
 msgid "Ordered"
 msgstr "Ordered"
 
-#: common/card.php:119
+#: common/card.php:191
 #: common/product/buy.php:113
 #: common/product/buy.php:20
 msgid "Out of stock"
@@ -934,7 +935,7 @@ msgstr "Placed"
 msgid "Placing your order…"
 msgstr "Placing your order…"
 
-#: functions.php:723
+#: functions.php:730
 msgid "Plum"
 msgstr "Plum"
 
@@ -1022,7 +1023,7 @@ msgstr "Quote %d: stars (1 to 5)"
 msgid "Quote %d: text"
 msgstr "Quote %d: text"
 
-#: functions.php:719
+#: functions.php:726
 msgid "Raspberry"
 msgstr "Raspberry"
 
@@ -1090,7 +1091,7 @@ msgstr "Round photos of your top categories."
 msgid "Save"
 msgstr "Save"
 
-#: common/card.php:102
+#: common/card.php:174
 msgid "Save %s"
 msgstr "Save %s"
 
@@ -1198,7 +1199,7 @@ msgstr "Show products"
 msgid "Showing %1$d of %2$d"
 msgstr "Showing %1$d of %2$d"
 
-#: functions.php:765
+#: functions.php:772
 msgid ""
 "Shown as small tags under the footer note, separated by commas. Example: "
 "Visa, Mastercard, PayPal"
@@ -1206,7 +1207,7 @@ msgstr ""
 "Shown as small tags under the footer note, separated by commas. Example: "
 "Visa, Mastercard, PayPal"
 
-#: functions.php:738
+#: functions.php:745
 msgid "Shown in the header and footer. Without it the shop name is used."
 msgstr "Shown in the header and footer. Without it the shop name is used."
 
@@ -1236,7 +1237,7 @@ msgstr "Skip to content"
 msgid "SKU %s"
 msgstr "SKU %s"
 
-#: functions.php:745
+#: functions.php:752
 msgid "Small"
 msgstr "Small"
 
@@ -1261,7 +1262,7 @@ msgstr "Something went wrong. Please try again in a moment."
 msgid "Sort"
 msgstr "Sort"
 
-#: common/product/details.php:36
+#: common/product/details.php:52
 msgid "Specifications"
 msgstr "Specifications"
 
@@ -1286,7 +1287,7 @@ msgstr "Subtotal"
 msgid "System"
 msgstr "System"
 
-#: functions.php:733
+#: functions.php:740
 msgid "System fonts"
 msgstr "System fonts"
 
@@ -1353,11 +1354,11 @@ msgstr "That payment method is not available. Pick another."
 msgid "The first deal"
 msgstr "The first deal"
 
-#: functions.php:735
+#: functions.php:742
 msgid "The fonts are served from your site. System fonts load no font file."
 msgstr "The fonts are served from your site. System fonts load no font file."
 
-#: functions.php:817
+#: functions.php:824
 msgid "The page uses the whole width of the content area."
 msgstr "The page uses the whole width of the content area."
 
@@ -1373,7 +1374,7 @@ msgstr ""
 "The product may have sold out or moved, or the link may be mistyped. Try a "
 "search or pick a category."
 
-#: functions.php:685
+#: functions.php:692
 msgid "The sections of the home page, top to bottom."
 msgstr "The sections of the home page, top to bottom."
 
@@ -1436,7 +1437,7 @@ msgstr "Track parcel"
 #: 404.php:26
 #: cart/checkout.php:83
 #: common/footer.php:73
-#: functions.php:179
+#: functions.php:186
 msgid "Try again"
 msgstr "Try again"
 
@@ -1444,7 +1445,7 @@ msgstr "Try again"
 msgid "Up to four short promises with an icon, such as free delivery."
 msgstr "Up to four short promises with an icon, such as free delivery."
 
-#: functions.php:712
+#: functions.php:719
 msgid "Visitors can still switch it with the button in the header."
 msgstr "Visitors can still switch it with the button in the header."
 
@@ -1453,7 +1454,7 @@ msgid "Waiting"
 msgstr "Waiting"
 
 #: common/footer.php:29
-#: functions.php:765
+#: functions.php:772
 msgid "Ways to pay"
 msgstr "Ways to pay"
 
@@ -1465,7 +1466,7 @@ msgstr "We could not cancel this order. It may have been paid already."
 msgid "We could not find that order in your account."
 msgstr "We could not find that order in your account."
 
-#: functions.php:179
+#: functions.php:186
 msgid "We could not load this just now."
 msgstr "We could not load this just now."
 
