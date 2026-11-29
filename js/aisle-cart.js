@@ -274,13 +274,12 @@
 
   function sync() {
     var last = read(UKEY) || '';
-    if (user === '' && last !== '') {
-      /* Signed out: do not leave the last person's cart behind. */
+    if (last !== '' && last !== user) {
+      /* Signed out, or another account signed in: do not leave the last person's cart behind. */
       write(KEY, '[]');
       write(UKEY, '');
       write(BKEY, '');
       mem = [];
-      return;
     }
     if (user === '') return;
     pulledAt = Date.now();
@@ -334,8 +333,11 @@
     w.forEach(function (fn) { fn(v); });
   }
 
+  /* A reply already on its way was priced for the old lines, so it is dropped at once. */
   function requote() {
     clearTimeout(quoteTimer);
+    if (quoteCtl) quoteCtl.abort();
+    quoteSeq++;
     quoteTimer = setTimeout(runQuote, 120);
     return new Promise(function (resolve) { waiting.push(resolve); });
   }
@@ -375,7 +377,7 @@
       quoteData = d;
       quoteFailed = false;
       if (code && (d.problems || []).some(function (p) { return p && p.pointer === '/coupon'; })) setCoupon('');
-      var gone = prune(d);
+      var gone = prune(d, list);
       if (gone) {
         dropped = gone;
         droppedText = refusals(d);
@@ -399,12 +401,14 @@
     }).map(function (p) { return p.message; }).join(' ');
   }
 
-  /* A variant the quote no longer knows (deleted or hidden) leaves the cart. Returns how many left. */
-  function prune(d) {
+  /* A variant sent but missing from the quote (deleted or hidden) leaves the cart. Returns how many left. */
+  function prune(d, sent) {
     var known = {};
+    var asked = {};
     d.lines.forEach(function (l) { var v = toInt(l && l.variant); if (v > 0) known[v] = true; });
+    sent.forEach(function (l) { asked[l.v] = true; });
     var before = lines();
-    var after = before.filter(function (l) { return known[l.v]; });
+    var after = before.filter(function (l) { return known[l.v] || !asked[l.v]; });
     if (after.length !== before.length) {
       save(after);
       paintBadge();

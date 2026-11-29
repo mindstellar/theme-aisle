@@ -104,7 +104,7 @@ $aisle_co_i18n   = [
 ?>
 <link rel="stylesheet" href="<?php echo osc_esc_html($aisle_co_css); ?>">
 <div class="wrap">
-    <form class="co" data-checkout data-order-url="<?php echo osc_esc_html($aisle_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
+    <form class="co" method="post" data-checkout data-order-url="<?php echo osc_esc_html($aisle_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
         <div class="co-steps">
             <h1><?php _e('Checkout', 'aisle'); ?></h1>
             <p class="co-top-err" data-top-err role="alert" tabindex="-1" hidden></p>
@@ -216,7 +216,7 @@ $aisle_co_i18n   = [
             <div data-totals></div>
             <p class="co-note" data-tax-note hidden></p>
             <p class="co-alert" data-alert role="alert" hidden></p>
-            <button class="btn btn-primary btn-block" type="submit" data-place>
+            <button class="btn btn-primary btn-block" type="submit" data-place disabled>
                 <svg class="ico sm" aria-hidden="true"><use href="#i-lock"/></svg><span><?php _e('Place order', 'aisle'); ?></span>
             </button>
             <p class="secure" data-secure hidden><svg class="ico sm" aria-hidden="true"><use href="#i-shield"/></svg><?php _e('Your payment details never touch our server.', 'aisle'); ?></p>

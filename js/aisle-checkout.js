@@ -37,9 +37,9 @@
   }
   window.aisleOpenOrdersFor = openOrdersFor;
 
-  /* An order cannot go through without a clean quote, or while the open-orders limit blocks it. */
+  /* An order cannot go through without a clean quote for the chosen delivery and payment, or while the open-orders limit blocks it. */
   function placeBlocked(s) {
-    return !s.quote || !!s.problems || !!s.openBlock;
+    return !s.quote || !!s.stale || !!s.problems || !!s.openBlock;
   }
   window.aislePlaceBlocked = placeBlocked;
 
@@ -133,6 +133,9 @@
   var placeErr = '';
   /* The country and state the shown quote was priced for. */
   var quotedPlace = null;
+  /* The delivery and payment the shown quote was priced for. */
+  var quotedShip = '';
+  var quotedGateway = '';
   var fieldMsg = { postcode: false, country: false };
   var timer = 0;
   /* The saved address chosen in core's address picker; '' for a typed one. */
@@ -248,7 +251,10 @@
     }
     ctl = new AbortController();
     var mine = ++seq;
+    btn.disabled = !canPlace(placeState(busy));
     var forPlace = ships() ? taxPlace() : '';
+    var sentShip = shipping;
+    var sentGateway = gateway;
     var url = new URL(endpoint(c, 'cart/quote'), location.href);
     url.searchParams.set('lines', list.map(function (l) { return l.v + ':' + l.q; }).join(','));
     if (shipping) url.searchParams.set('shipping', shipping);
@@ -277,10 +283,14 @@
       fieldDefs = cleanFieldDefs(d.checkout_fields);
       loadPrefill();
       quotedPlace = forPlace;
+      quotedShip = pricedShip(d, sentShip);
+      quotedGateway = sentGateway;
       showAlert(placeErr);
       placeErr = '';
       takeFieldProblems(d);
       paint();
+      /* The first payment method was picked after this quote, so its fee is not in the total yet. */
+      if (stale()) runQuote();
     }).catch(function (err) {
       if (mine !== seq || (err && err.name === 'AbortError')) return;
       quote = null;
@@ -290,6 +300,15 @@
   }
 
   /* ---------- painting ---------- */
+
+  /* Core prices the first delivery method when the one asked for is not offered. */
+  function pricedShip(d, sent) {
+    var methods = Array.isArray(d.shipping_methods) ? d.shipping_methods : [];
+    if (methods.some(function (m) { return String(m.id) === sent; })) return sent;
+    return methods.length ? String(methods[0].id) : '';
+  }
+
+  function stale() { return !!quote && (quotedShip !== shipping || quotedGateway !== gateway); }
 
   /* A cart of downloads only has no address or delivery step. */
   function ships() { return !quote || quote.needs_shipping !== false; }
@@ -743,7 +762,7 @@
   }
 
   function placeState(on) {
-    return { busy: on, quote: quote, problems: !quote || hasProblems(), gateway: gateway, openBlock: openBlock };
+    return { busy: on, quote: quote, stale: stale(), problems: !quote || hasProblems(), gateway: gateway, openBlock: openBlock };
   }
 
   function setBusy(on) {

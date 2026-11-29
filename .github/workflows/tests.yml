@@ -60,5 +60,8 @@ jobs:
       - name: Link checks
         run: php tests/safe-url.php
 
+      - name: Template checks
+        run: php tests/checkout.php && php tests/details.php
+
       - name: Script checks
         run: for t in tests/*.test.mjs; do node "$t" || exit 1; done
