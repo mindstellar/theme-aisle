@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.3
+
+### Changed
+- The bundled hero photo, icons and screenshot are replaced with images whose source is recorded in `img/SOURCES.md`.
+
 ## 1.4.2
 
 ### Fixed

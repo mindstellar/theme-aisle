@@ -71,3 +71,5 @@ Report problems at [github.com/mindstellar/theme-aisle/issues](https://github.co
 ## License
 
 GPL-3.0-or-later. Copyright Navjot Tomer (Mindstellar) and contributors.
+
+The source and licence of each bundled image are listed in `img/SOURCES.md`. The fonts are under the SIL Open Font License (`fonts/OFL.txt`).
