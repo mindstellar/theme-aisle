@@ -24,6 +24,7 @@ $aisle_rnext  = is_string($aisle_reviews['links']['next'] ?? null) ? $aisle_revi
 $aisle_rid    = (int) ($aisle_listing['id'] ?? 0);
 $aisle_rin    = osc_is_web_user_logged_in();
 $aisle_stars  = aisle_ratings_on();
+$aisle_empty  = $aisle_rlist === [] && (!$aisle_stars || $aisle_rcount === 0);
 $aisle_ri18n  = [
     'more'     => __('Show more', 'aisle'),
     'failed'   => __('Could not send your review, try again', 'aisle'),
@@ -75,10 +76,12 @@ if (!function_exists('aisle_review_item')) {
 <section class="sec" id="reviews" data-reviews data-stars="<?php echo $aisle_stars ? '1' : '0'; ?>" data-listing="<?php echo $aisle_rid; ?>" data-i18n="<?php echo osc_esc_html((string) json_encode($aisle_ri18n, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE)); ?>">
     <div class="sec-head">
         <h2><?php _e('Reviews', 'aisle'); ?></h2>
+        <?php if (!$aisle_empty) { ?>
         <a href="#write-review"><?php $aisle_stars ? _e('Rate this product', 'aisle') : _e('Write a review', 'aisle'); ?></a>
+        <?php } ?>
     </div>
-    <div class="rv<?php echo $aisle_stars ? '' : ' rv--plain'; ?>">
-        <?php if ($aisle_stars) { ?>
+    <div class="rv<?php echo $aisle_empty ? ' rv--plain rv--empty' : ($aisle_stars ? '' : ' rv--plain'); ?>">
+        <?php if ($aisle_stars && !$aisle_empty) { ?>
         <div class="rv-sum">
             <?php if ($aisle_rcount > 0 && $aisle_ravg !== null) { ?>
                 <div class="rv-score">
@@ -103,7 +106,7 @@ if (!function_exists('aisle_review_item')) {
         </div>
         <?php } ?>
         <div>
-            <?php if (!$aisle_stars && $aisle_rlist === []) { ?>
+            <?php if ($aisle_empty) { ?>
                 <p class="rv-none"><?php _e('No reviews yet', 'aisle'); ?></p>
             <?php } ?>
             <div class="rvlist" data-review-list>
@@ -116,8 +119,11 @@ if (!function_exists('aisle_review_item')) {
             <?php } ?>
             <div class="rvform" id="write-review">
                 <?php if ($aisle_rin) { ?>
+                    <?php if ($aisle_empty) { ?>
+                        <details><summary><?php _e('Write a review', 'aisle'); ?></summary>
+                    <?php } ?>
                     <form data-review-form novalidate>
-                        <h3><?php _e('Write a review', 'aisle'); ?></h3>
+                        <?php if (!$aisle_empty) { ?><h3><?php _e('Write a review', 'aisle'); ?></h3><?php } ?>
                         <?php if ($aisle_stars) { ?>
                         <fieldset class="rate">
                             <legend><?php _e('Your rating', 'aisle'); ?></legend>
@@ -134,6 +140,7 @@ if (!function_exists('aisle_review_item')) {
                             <p class="rv-msg" data-review-msg role="status" aria-live="polite"></p>
                         </div>
                     </form>
+                    <?php if ($aisle_empty) { ?></details><?php } ?>
                 <?php } else { ?>
                     <p><a href="<?php echo osc_esc_html(osc_user_login_url()); ?>"><?php _e('Sign in to write a review', 'aisle'); ?></a></p>
                 <?php } ?>

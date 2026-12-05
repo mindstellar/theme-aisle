@@ -23,6 +23,9 @@
 .rv-more:disabled, .rvform .btn:disabled { opacity: .55; cursor: progress; }
 
 .rvform { margin-top: 28px; scroll-margin-top: 130px; }
+.rv--empty .rvform { margin-top: 8px; }
+.rv--empty summary { cursor: pointer; color: var(--brand); }
+.rv--empty details[open] summary { margin-bottom: 12px; }
 .rvform form { display: grid; gap: 14px; max-width: 560px; }
 .rvform h3 { font-size: 18px; font-weight: 700; }
 .rvform fieldset { border: 0; padding: 0; margin: 0; }

@@ -210,14 +210,14 @@
     var stickyPrice = document.querySelector('[data-sticky-price]');
     var stickyVar = document.querySelector('[data-sticky-variant]');
 
-    /* The phone bar waits until the real buy row has scrolled up out of view, so it never covers the options. */
+    /* Show the phone bar whenever the inline Add to cart button is outside the viewport. */
     var stickyBar = document.querySelector('[data-sticky-buy]');
-    var buyRow = document.querySelector('[data-buy]');
+    var buyRow = document.querySelector('[data-buy] [data-add]');
     if (stickyBar && buyRow && 'IntersectionObserver' in window) {
       stickyBar.classList.add('wait');
       new IntersectionObserver(function (entries) {
         var e = entries[entries.length - 1];
-        stickyBar.classList.toggle('wait', e.isIntersecting || e.boundingClientRect.top > 0);
+        stickyBar.classList.toggle('wait', e.isIntersecting);
       }).observe(buyRow);
     }
 
@@ -277,15 +277,13 @@
         if (g.label) g.label.textContent = val;
         g.buttons.forEach(function (b) {
           b.setAttribute('aria-pressed', String(b.dataset.value === val));
-          var ok = gi === 0 || rows.some(function (x) {
+          var ok = rows.some(function (x) {
             if (!x.in_stock || (x.options || {})[g.name] !== b.dataset.value) return false;
             for (var i = 0; i < gi; i++) if ((x.options || {})[names[i]] !== (r.options || {})[names[i]]) return false;
             return true;
           });
           b.classList.toggle('sold', !ok);
-          if (b.querySelector('img, span')) {
-            b.setAttribute('aria-label', b.dataset.value);
-          } else if (!ok) {
+          if (!ok) {
             b.setAttribute('aria-label', fmt(text.sold, '', b.dataset.value));
           } else {
             b.removeAttribute('aria-label');

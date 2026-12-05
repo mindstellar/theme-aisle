@@ -55,7 +55,11 @@ details.acc > div { padding-bottom: 16px; color: var(--muted); font-size: 14px; 
   .pdp { grid-template-columns: 1fr; gap: 18px; }
   .gallery { grid-template-columns: 1fr; position: static; margin-inline: -16px; }
   .thumbs { display: none; }
-  .mainimg { border-radius: 0; aspect-ratio: 1 / 1.05; touch-action: pan-y; }
+  .mainimg { border-radius: 0; height: min(27svh, 208px); aspect-ratio: auto; touch-action: pan-y; }
+  .mainimg img { object-fit: contain; }
+  .info { gap: 10px; }
+  .info .opt { gap: 5px; }
+  .info .brand { display: none; }
   .dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
   .dots button { position: relative; width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: var(--line); transition: width .2s var(--ease); }
   .dots button::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 24px; height: 24px; translate: -50% -50%; }
@@ -67,8 +71,8 @@ details.acc > div { padding-bottom: 16px; color: var(--muted); font-size: 14px; 
 .opt-h { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
 .opt-h b { font-weight: 600; }
 .colors { display: flex; gap: 10px; flex-wrap: wrap; }
-.colors button { position: relative; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--line); background: var(--band); color: var(--ink); font-weight: 600; overflow: hidden; cursor: pointer; transition: box-shadow .15s; }
-.colors button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.colors button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 4px 10px; border-radius: var(--r-pill); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--line); background: var(--band); color: var(--ink); font-weight: 600; overflow: hidden; cursor: pointer; transition: box-shadow .15s; }
+.swatch-dot { flex: none; width: 18px; height: 18px; border: 1px solid var(--control-border); border-radius: 50%; background: var(--swatch); }
 .colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
 .sizes { display: flex; gap: 8px; flex-wrap: wrap; }
 .sizes button { min-width: 54px; max-width: 100%; overflow-wrap: anywhere; padding: 10px 14px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--raised); color: var(--ink); font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
@@ -89,6 +93,7 @@ details.acc > div { padding-bottom: 16px; color: var(--muted); font-size: 14px; 
 .alerts .btn { padding: 9px 18px; font-size: 14px; }
 
 .buy { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; }
+.buy .btn-ink { color: var(--ink); background: transparent; border-color: var(--control-border); }
 .buy .btn:disabled { opacity: .5; cursor: not-allowed; }
 .buy .btn:disabled:active { transform: none; }
 .buy .btn[aria-busy="true"], .alerts .btn[aria-busy="true"] { cursor: progress; opacity: .7; }

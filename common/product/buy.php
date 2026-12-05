@@ -13,6 +13,7 @@ declare(strict_types=1);
 global $aisle_listing, $aisle_title, $aisle_price, $aisle_off, $aisle_variant, $aisle_low, $aisle_out, $aisle_ratingline;
 
 // Needs $aisle_listing, $aisle_title, $aisle_price, $aisle_was, $aisle_off, $aisle_variant, $aisle_low, $aisle_out from item.php.
+require_once dirname(__DIR__) . '/colour.php';
 osc_current_web_theme_path('common/product/variants.php');
 $aisle_state = aisle_variant_state($aisle_listing);
 $aisle_row   = $aisle_state['rows'][$aisle_state['default']] ?? null;
@@ -63,7 +64,7 @@ $aisle_cat = is_array($aisle_listing['category'] ?? null) ? $aisle_listing['cate
                 <?php foreach ($aisle_o['values'] as $aisle_val) { ?>
                     <?php
                     $aisle_picked = ($aisle_row['options'][$aisle_o['name']] ?? null) === $aisle_val;
-                    $aisle_avail  = $aisle_oi === 0;
+                    $aisle_avail  = false;
                     foreach ($aisle_state['rows'] as $aisle_r) {
                         $aisle_ok = $aisle_r['in_stock'] && ($aisle_r['options'][$aisle_o['name']] ?? null) === $aisle_val;
                         for ($aisle_j = 0; $aisle_ok && $aisle_j < $aisle_oi; $aisle_j++) {
@@ -75,30 +76,17 @@ $aisle_cat = is_array($aisle_listing['category'] ?? null) ? $aisle_listing['cate
                             break;
                         }
                     }
-                    $aisle_img = '';
-                    if ($aisle_colour) {
-                        foreach ($aisle_state['rows'] as $aisle_r) {
-                            if (($aisle_r['options'][$aisle_o['name']] ?? null) === $aisle_val && $aisle_r['photo'] !== null) {
-                                $aisle_img = $aisle_r['photo']['thumb'];
-                                break;
-                            }
-                        }
-                    }
+                    $aisle_dot = $aisle_colour ? aisle_colour_css($aisle_val) : null;
                     ?>
                     <button type="button" data-value="<?php echo osc_esc_html($aisle_val); ?>" aria-pressed="<?php echo $aisle_picked ? 'true' : 'false'; ?>"<?php echo $aisle_avail ? '' : ' class="sold"'; ?><?php
-                    if ($aisle_colour) {
-                        echo ' aria-label="' . osc_esc_html($aisle_val) . '"';
-                    } elseif (!$aisle_avail) {
+                    if (!$aisle_avail) {
                         echo ' aria-label="' . osc_esc_html(sprintf(__('%s, sold out', 'aisle'), $aisle_val)) . '"';
                     }
                     ?>><?php
-                    if ($aisle_colour && $aisle_img !== '') {
-                        echo '<img src="' . osc_esc_html($aisle_img) . '" alt="" loading="lazy">';
-                    } elseif ($aisle_colour) {
-                        echo '<span aria-hidden="true">' . osc_esc_html(mb_strtoupper(mb_substr($aisle_val, 0, 1))) . '</span>';
-                    } else {
-                        echo osc_esc_html($aisle_val);
+                    if ($aisle_dot !== null) {
+                        echo '<span class="swatch-dot" style="--swatch:' . osc_esc_html($aisle_dot) . '" aria-hidden="true"></span>';
                     }
+                    echo osc_esc_html($aisle_val);
                     ?></button>
                 <?php } ?>
             </div>
@@ -122,7 +110,6 @@ $aisle_cat = is_array($aisle_listing['category'] ?? null) ? $aisle_listing['cate
         }
         ?>
         <p class="stock <?php echo $aisle_cls; ?>" data-stock aria-live="polite"><?php echo aisle_icon($aisle_ic, true); ?><span class="num"><?php echo osc_esc_html($aisle_txt); ?></span></p>
-        <p class="sku" data-sku<?php echo $aisle_row['sku'] === '' ? ' hidden' : ''; ?>><?php echo osc_esc_html($aisle_row['sku'] !== '' ? sprintf(__('SKU %s', 'aisle'), $aisle_row['sku']) : ''); ?></p>
         <div class="buy" data-buy>
             <div class="qty" data-qty role="group" aria-label="<?php echo osc_esc_html(__('Quantity', 'aisle')); ?>">
                 <button type="button" data-qty-minus aria-label="<?php echo osc_esc_html(__('Less', 'aisle')); ?>"><?php echo aisle_icon('minus', true); ?></button>
@@ -133,6 +120,7 @@ $aisle_cat = is_array($aisle_listing['category'] ?? null) ? $aisle_listing['cate
             <button class="btn btn-ink" type="button" data-buy-now<?php echo $aisle_row['in_stock'] ? '' : ' disabled'; ?>><?php _e('Buy now', 'aisle'); ?></button>
             <button class="btn btn-primary" type="button" data-notify data-done="<?php echo osc_esc_html(__('We will e-mail you when it is back', 'aisle')); ?>"<?php echo $aisle_row['in_stock'] ? ' hidden' : ''; ?>><span><?php _e('Notify me when it is back', 'aisle'); ?></span></button>
         </div>
+        <p class="sku" data-sku<?php echo $aisle_row['sku'] === '' ? ' hidden' : ''; ?>><?php echo osc_esc_html($aisle_row['sku'] !== '' ? sprintf(__('SKU %s', 'aisle'), $aisle_row['sku']) : ''); ?></p>
         <?php
         // A download is not sent, so it gets no PIN box.
         $aisle_quote = aisle_api('cart/quote', ['lines' => (int) $aisle_row['id'] . ':1']);
