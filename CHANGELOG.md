@@ -2,6 +2,8 @@
 
 ## 1.4.4
 
+### Changed
+
 - Shortened the phone product gallery and gave Buy now an outline.
 - Added labelled product colour swatches.
 - Named the sale page Deals and made its filters removable on phones.
