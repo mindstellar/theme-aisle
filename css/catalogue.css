@@ -24,13 +24,13 @@ fieldset.fgroup { min-width: 0; margin: 0; padding-inline: 0; border-inline: 0; 
 .check input { accent-color: var(--brand); width: 17px; height: 17px; }
 .range { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .range label { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
-.range input, .filters .field { border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px 10px; background: var(--raised); width: 100%; color: var(--ink); }
+.range input, .filters .field { border: 1px solid var(--control-border); border-radius: var(--r-s); padding: 8px 10px; background: var(--raised); width: 100%; color: var(--ink); }
 .fapply { border-bottom: 0; }
 .fclear { color: var(--brand); font-weight: 600; font-size: 14px; text-align: center; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .applied { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-inline-end: auto; }
 .applied .clear { background: none; border: 0; color: var(--brand); font-weight: 600; font-size: 14px; text-decoration: none; }
-.sort { max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-pill); padding: 8px 14px; background: var(--raised); color: var(--ink); margin-inline-start: auto; }
+.sort { max-width: 100%; border: 1px solid var(--control-border); border-radius: var(--r-pill); padding: 8px 14px; background: var(--raised); color: var(--ink); margin-inline-start: auto; }
 .btn.filter-btn { display: none; }
 .empty-line { color: var(--muted); padding-block: 24px; }
 .empty-line a { color: var(--brand); font-weight: 600; margin-inline-start: 6px; }
@@ -55,8 +55,10 @@ fieldset.fgroup { min-width: 0; margin: 0; padding-inline: 0; border-inline: 0; 
   .btn.filter-btn { display: inline-flex; }
 }
 @container app (max-width: 700px) {
-  .toolbar .applied { display: none; }
+  .toolbar .applied { order: 1; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sheet, .scrim { transition: none; }
 }
+
+.more:not(.enhanced) [data-loadmore], .more.enhanced .pages { display: none; }

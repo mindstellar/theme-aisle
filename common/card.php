@@ -149,20 +149,20 @@ if (!function_exists('aisle_card')) {
         $choose = is_array($variants) && count($variants) > 1 && in_array(true, array_column($variants, 'in_stock'), true);
 
         // Only the first four photos of a page load at once; the rest wait their turn.
-        static $shown = 0;
-        $eager        = !empty($opts['eager']) && $shown++ < 4;
+        static $eager_count = 0;
+        $eager        = !empty($opts['eager']) && $eager_count++ < 4;
 
         ob_start();
         ?>
 <article class="card">
     <div class="ph">
         <?php if ($thumb !== '') { ?>
-            <img src="<?php echo osc_esc_html($thumb); ?>"<?php if ($small !== '' && $small !== $thumb) { ?> srcset="<?php echo osc_esc_html($small); ?> 240w, <?php echo osc_esc_html($thumb); ?> 800w" sizes="(min-width: 1100px) 280px, (min-width: 761px) 46vw, 120px"<?php } ?> alt="" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
+            <img src="<?php echo osc_esc_html($thumb); ?>"<?php if ($small !== '' && $small !== $thumb) { ?> srcset="<?php echo osc_esc_html($small); ?> 240w, <?php echo osc_esc_html($thumb); ?> 800w" sizes="<?php echo $eager ? '' : 'auto, '; ?>(min-width: 981px) <?php echo !empty($opts['catalogue']) ? 'min(218px, calc(25vw - 92px))' : 'min(289px, calc(25vw - 21.5px))'; ?>, (min-width: 701px) calc(33.33vw - 23px), calc(50vw - 22px)"<?php } ?> alt="" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
         <?php } else { ?>
             <span class="ph-none" aria-hidden="true"><svg class="ico"><use href="#i-bag"/></svg></span>
         <?php } ?>
         <?php if ($off >= 1) { ?>
-            <span class="deal num"><?php echo osc_esc_html('−' . $off . '%'); ?></span>
+            <span class="deal off num"><?php echo osc_esc_html('−' . $off . '%'); ?></span>
         <?php } ?>
         <?php if ($quick > 0) { ?>
             <button class="btn btn-primary quick" type="button" data-quick-add="<?php echo $quick; ?>"><?php _e('Add to cart', 'aisle'); ?></button>
@@ -175,23 +175,24 @@ if (!function_exists('aisle_card')) {
         <?php } ?>
     </div>
     <a class="t" href="<?php echo osc_esc_html($url); ?>"><?php echo osc_esc_html($title); ?></a>
-    <?php if ($rate_count > 0 && $rate_avg !== null && aisle_ratings_on()) { ?>
-        <div class="meta"><?php echo aisle_stars($rate_avg, $rate_count); ?></div>
-    <?php } ?>
-    <?php if ($price !== null) { ?>
-        <div class="price">
-            <b><?php echo $priced !== [] ? '<span class="num">' . osc_esc_html($from ? sprintf(__('From %s', 'aisle'), aisle_money((string) $now, $cur)) : aisle_money((string) $now, $cur)) . '</span>' : aisle_price($price); ?></b>
-            <?php if ($on_sale) { ?>
-                <s class="num"><?php echo osc_esc_html(aisle_money((string) $lead['compare_at'], $cur)); ?></s>
-                <span class="off num"><?php echo osc_esc_html(sprintf(__('%d%% off', 'aisle'), $off)); ?></span>
-            <?php } ?>
-        </div>
-    <?php } ?>
-    <?php if ($out) { ?>
-        <span class="soldout"><?php _e('Out of stock', 'aisle'); ?></span>
-    <?php } elseif ($low_left > 0) { ?>
-        <span class="low num"><?php echo osc_esc_html(sprintf(__('Only %d left', 'aisle'), $low_left)); ?></span>
-    <?php } ?>
+    <div class="card-details">
+        <?php if ($price !== null) { ?>
+            <div class="price">
+                <b><?php echo $priced !== [] ? '<span class="num">' . osc_esc_html($from ? sprintf(__('From %s', 'aisle'), aisle_money((string) $now, $cur)) : aisle_money((string) $now, $cur)) . '</span>' : aisle_price($price); ?></b>
+                <?php if ($on_sale) { ?>
+                    <s class="num"><?php echo osc_esc_html(aisle_money((string) $lead['compare_at'], $cur)); ?></s>
+                <?php } ?>
+            </div>
+        <?php } ?>
+        <?php if ($out) { ?>
+            <span class="soldout"><?php _e('Out of stock', 'aisle'); ?></span>
+        <?php } elseif ($low_left > 0) { ?>
+            <span class="low num"><?php echo osc_esc_html(sprintf(__('Only %d left', 'aisle'), $low_left)); ?></span>
+        <?php } ?>
+        <?php if ($rate_count > 0 && $rate_avg !== null && aisle_ratings_on()) { ?>
+            <div class="meta"><?php echo aisle_stars($rate_avg, $rate_count); ?></div>
+        <?php } ?>
+    </div>
 </article>
         <?php
         return (string) ob_get_clean();

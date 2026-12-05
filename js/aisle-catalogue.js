@@ -151,7 +151,11 @@
 
   /* The live region must exist before it changes, or screen readers skip it */
   var startGrid = document.querySelector('[data-grid]');
-  if (startGrid && document.querySelector('[data-loadmore]')) status(startGrid);
+  var moreBox = document.querySelector('[data-more]');
+  if (startGrid && moreBox && moreBox.querySelector('[data-loadmore]')) {
+    moreBox.classList.add('enhanced');
+    status(startGrid);
+  }
 
   /* Show more: fetch the next real page and append its cards */
   var busy = false;

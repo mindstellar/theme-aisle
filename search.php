@@ -65,7 +65,7 @@ $aisle_page_no = (int) $aisle_state['page'];
 
 $aisle_clear_url = aisle_catalogue_url($aisle_state, ['pmin' => null, 'pmax' => null, 'stock' => false, 'sale' => false, 'meta' => [], 'opt' => []]);
 $aisle_nfilters  = aisle_filter_count($aisle_state);
-$aisle_title     = $aisle_cat !== null ? (string) $aisle_cat['name'] : ($aisle_state['q'] !== '' ? sprintf(__('Results for “%s”', 'aisle'), $aisle_state['q']) : __('All products', 'aisle'));
+$aisle_title     = $aisle_cat !== null ? (string) $aisle_cat['name'] : ($aisle_state['q'] !== '' ? sprintf(__('Results for “%s”', 'aisle'), $aisle_state['q']) : ($aisle_state['sale'] ? __('Deals', 'aisle') : __('All products', 'aisle')));
 $aisle_subs      = $aisle_cat !== null ? array_values(array_filter((array) ($aisle_cat['children'] ?? []), 'is_array')) : [];
 
 aisle_page_data_set('page', $aisle_cat !== null && $aisle_state['q'] === '' ? 'category' : 'search');
@@ -149,7 +149,7 @@ $aisle_sorts = [
             <?php } else { ?>
                 <div class="grid" data-grid>
                     <?php foreach ($aisle_items as $aisle_i => $aisle_item) {
-                        echo aisle_card($aisle_item, ['eager' => $aisle_i < 4]);
+                        echo aisle_card($aisle_item, ['eager' => $aisle_i < 4, 'catalogue' => true]);
                     } ?>
                 </div>
                 <?php
@@ -157,8 +157,8 @@ $aisle_sorts = [
                 ?>
                 <div class="more" data-more>
                     <span class="num" data-shown><?php echo osc_esc_html(sprintf(__('Showing %1$d of %2$d', 'aisle'), $aisle_shown, $aisle_total)); ?></span>
-                    <div class="progress" aria-hidden="true"><i style="width:<?php echo $aisle_total > 0 ? (int) round($aisle_shown / $aisle_total * 100) : 0; ?>%"></i></div>
                     <?php if ($aisle_page_no < $aisle_pages) { ?>
+                    <div class="progress" aria-hidden="true"><i style="width:<?php echo $aisle_total > 0 ? (int) round($aisle_shown / $aisle_total * 100) : 0; ?>%"></i></div>
                         <a class="btn btn-ghost" href="<?php echo osc_esc_html(aisle_catalogue_url($aisle_state, ['page' => $aisle_page_no + 1])); ?>" data-loadmore data-page="<?php echo $aisle_page_no; ?>" data-pages="<?php echo $aisle_pages; ?>" data-total="<?php echo $aisle_total; ?>"><?php _e('Show more', 'aisle'); ?></a>
                     <?php } ?>
                     <?php aisle_partial('pagination.php', $aisle_ctx); ?>

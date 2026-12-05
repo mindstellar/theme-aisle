@@ -59,7 +59,6 @@ foreach ([1 => 'truck', 2 => 'return', 3 => 'cash'] as $aisle_n => $aisle_icon) 
     }
 }
 
-// A listing number wins over "The first deal"; only "None" hides the card.
 $aisle_tag  = null;
 $aisle_mode = (string) ($config['tag'] ?? 'first_deal');
 $aisle_pick = (int) ($config['tag_listing'] ?? 0);
@@ -67,7 +66,7 @@ if ($aisle_mode !== 'none' && $aisle_pick > 0) {
     $aisle_one = aisle_api_memo('listings/' . $aisle_pick, ['include' => 'rating']);
     $aisle_tag = is_array($aisle_one['data'] ?? null) ? $aisle_one['data'] : null;
 }
-if ($aisle_tag === null && $aisle_mode !== 'none') {
+if ($aisle_bundled && $aisle_pick === 0 && $aisle_mode !== 'none') {
     $aisle_tag = $aisle_deals[0] ?? null;
 }
 $aisle_tag_img = is_array($aisle_tag) ? (string) ($aisle_tag['photos'][0]['thumbnail'] ?? '') : '';

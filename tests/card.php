@@ -72,8 +72,8 @@ $sizes  = array_map('trim', explode(',', $m[2] ?? ''));
 
 $checks = [
     'srcset offers the thumbnail at 240w and the preview at 800w' => $srcset === '/p/mug_thumbnail.jpg 240w, /p/mug_preview.jpg 800w',
-    'sizes ends with the phone branch, 120px with no media query' => end($sizes) === '120px',
-    'the wider branches come first'                               => count($sizes) === 3 && str_starts_with($sizes[0], '(min-width: '),
+    'sizes ends with the phone branch, two columns with gutters' => end($sizes) === 'calc(50vw - 22px)',
+    'the wider branches come first'                               => str_starts_with($m[2], 'auto, (min-width: 981px)'),
 ];
 $one = aisle_card(['title' => 'Lamp', 'url' => '/lamp', 'product' => ['variants' => [['id' => 5, 'in_stock' => true]]]]);
 $many = aisle_card(['title' => 'Tee', 'url' => '/tee', 'product' => ['variants' => [['id' => 6, 'in_stock' => true], ['id' => 7, 'in_stock' => false]]]]);
@@ -88,7 +88,7 @@ $checks['all variants low shows the total']         = str_contains($allLow, 'Onl
 $vp = aisle_card(['title' => 'Mat', 'url' => '/mat', 'price' => ['amount' => '30', 'formatted' => '€30', 'currency' => 'EUR'], 'product' => ['variants' => [['id' => 1, 'price' => '20', 'compare_at' => '30'], ['id' => 2, 'price' => '15']]]]);
 $vs = aisle_card(['title' => 'Mat', 'url' => '/mat', 'price' => ['amount' => '30', 'formatted' => '€30', 'currency' => 'EUR'], 'product' => ['variants' => [['id' => 1, 'price' => '20', 'compare_at' => '30'], ['id' => 2, 'price' => '25']]]]);
 $checks['lowest variant price shows with From']  = str_contains($vp, 'From €15') && !str_contains($vp, 'class="deal');
-$checks['sale shows when the shown variant is on sale'] = str_contains($vs, 'From €20') && str_contains($vs, '33% off');
+$checks['sale shows when the shown variant is on sale'] = str_contains($vs, 'From €20') && str_contains($vs, '−33%') && !str_contains($vs, '33% off');
 $plain = aisle_card(['title' => 'Rug', 'url' => '/rug', 'price' => ['amount' => '40', 'formatted' => '€40', 'currency' => 'EUR']]);
 $checks['no variant prices shows the product price'] = str_contains($plain, '€40');
 $alert = ['price' => ['amount' => '20', 'currency' => 'EUR', 'formatted' => '€20'], 'product' => ['variants' => [['id' => 1, 'price' => '15'], ['id' => 2, 'price' => '26']]]];
