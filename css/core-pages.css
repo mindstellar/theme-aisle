@@ -29,7 +29,7 @@
   .oe-check input { inline-size: auto; flex: none; }
   .oe-input, :where(.oe-field, .oe-check) :where(input, select, textarea) {
     font: inherit; font-size: .9375rem; inline-size: 100%; max-inline-size: 22rem; padding: 8px 10px;
-    background: var(--raised); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-s);
+    background: var(--raised); color: var(--ink); border: 1px solid var(--control-border); border-radius: var(--r-s);
   }
   :where(.oe-field) :where(textarea) { min-block-size: 7rem; max-inline-size: 34rem; line-height: 1.55; }
   .oe-input:focus-visible, .oe-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }

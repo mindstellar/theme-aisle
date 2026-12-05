@@ -11,7 +11,7 @@
 .fields [data-address-fields] { display: contents; }
 .field[hidden] { display: none; }
 .field { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
-.co .field input, .co .field select { border: 1px solid var(--line); border-radius: var(--r-s); padding: 11px 12px; background: var(--raised); color: var(--ink); font: inherit; font-weight: 400; font-size: 15px; width: 100%; }
+.co .field input, .co .field select { border: 1px solid var(--control-border); border-radius: var(--r-s); padding: 11px 12px; background: var(--raised); color: var(--ink); font: inherit; font-weight: 400; font-size: 15px; width: 100%; }
 .co .field input[readonly] { color: var(--muted); }
 .co .field input:focus, .co .field select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 .co .field :is(input, select):focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
@@ -20,7 +20,7 @@
 .field.bad input, .field.bad select { border-color: var(--danger); }
 .radios { display: grid; gap: 8px; }
 .radio > * { min-width: 0; overflow-wrap: anywhere; }
-.radio { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: var(--r-m); padding: 14px 16px; cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); font-size: 14px; }
+.radio { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--control-border); border-radius: var(--r-m); padding: 14px 16px; cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); font-size: 14px; }
 .radio:has(input:checked) { border-color: var(--ink); background: var(--band); }
 .radio:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
 .radio input { accent-color: var(--brand); width: 18px; height: 18px; margin: 0; }
@@ -82,7 +82,7 @@
 }
 
 .coupon { display: flex; gap: 8px; }
-.coupon input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; background: var(--raised); color: var(--ink); font: inherit; font-size: 14px; text-transform: uppercase; }
+.coupon input { flex: 1; min-width: 0; border: 1px solid var(--control-border); border-radius: 999px; padding: 9px 14px; background: var(--raised); color: var(--ink); font: inherit; font-size: 14px; text-transform: uppercase; }
 .coupon input::placeholder { text-transform: none; }
 .coupon input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 .coupon input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
@@ -99,7 +99,7 @@
 /* Core's saved-address picker and its save box. */
 .osc-address-picker { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
 .osc-address-picker-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.osc-address-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: var(--r-m); padding: 14px 16px; cursor: pointer; font-size: 14px; transition: border-color .15s var(--ease), background .15s var(--ease); }
+.osc-address-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--control-border); border-radius: var(--r-m); padding: 14px 16px; cursor: pointer; font-size: 14px; transition: border-color .15s var(--ease), background .15s var(--ease); }
 .osc-address-card:has(input:checked) { border-color: var(--ink); background: var(--band); }
 .osc-address-card:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
 .osc-address-card input { accent-color: var(--brand); width: 18px; height: 18px; margin: 0; }

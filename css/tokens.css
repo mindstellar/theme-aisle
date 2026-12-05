@@ -71,6 +71,7 @@
   --ink: #1f1a2e;
   --muted: #615a72;
   --line: #e9e2ec;
+  --control-border: #847a88;
   --brand: #c81f5e;
   --brand-hover: #a9164d;
   --brand-ink: #ffffff;
@@ -109,6 +110,7 @@
     --ink: #f3eff7;
     --muted: #aba3b9;
     --line: #322c3e;
+    --control-border: #83798e;
     --brand: #ff5c93;
     --brand-hover: #ff7aa7;
     --brand-ink: #22070f;
@@ -133,6 +135,7 @@
   --ink: #f3eff7;
   --muted: #aba3b9;
   --line: #322c3e;
+  --control-border: #83798e;
   --brand: #ff5c93;
   --brand-hover: #ff7aa7;
   --brand-ink: #22070f;

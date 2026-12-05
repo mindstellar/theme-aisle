@@ -34,7 +34,8 @@
 .track li::before { content: ""; position: absolute; top: 6px; inset-inline: 0; height: 3px; background: var(--line); }
 .track li::after { content: ""; position: absolute; top: 1px; inset-inline-start: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 3px solid var(--line); box-sizing: border-box; }
 .track li.did { color: var(--ink); }
-.track li.did::before, .track li.did::after { background: var(--brand); border-color: var(--brand); }
+.track li:last-child::before { display: none; }
+.track li.did:has(+ .did)::before, .track li.did::after { background: var(--brand); border-color: var(--brand); }
 .track li.now::after { box-shadow: 0 0 0 5px var(--brand-soft); }
 .track b { font-weight: 600; overflow-wrap: anywhere; }
 .track span { color: var(--muted); overflow-wrap: anywhere; }

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Aisle 1.4.3\n"
+"Project-Id-Version: Aisle 1.4.4\n"
 "Report-Msgid-Bugs-To: https://github.com/mindstellar/theme-aisle/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -36,27 +36,26 @@ msgid_plural "%d products"
 msgstr[0] "%d product"
 msgstr[1] "%d products"
 
-#: common/product/reviews.php:88
+#: common/product/reviews.php:91
 #: common/stars.php:45
 msgid "%d rating"
 msgid_plural "%d ratings"
 msgstr[0] "%d rating"
 msgstr[1] "%d ratings"
 
-#: common/product/reviews.php:126
+#: common/product/reviews.php:132
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] "%d star"
 msgstr[1] "%d stars"
 
-#: common/card.php:186
-#: common/product/buy.php:25
-#: common/product/buy.php:54
+#: common/product/buy.php:26
+#: common/product/buy.php:55
 msgid "%d%% off"
 msgstr "%d%% off"
 
-#: common/product/buy.php:26
-#: common/product/buy.php:92
+#: common/product/buy.php:27
+#: common/product/buy.php:83
 msgid "%s, sold out"
 msgstr "%s, sold out"
 
@@ -68,8 +67,8 @@ msgstr "+%s"
 msgid "A big heading, a short text, two buttons and a photo."
 msgstr "A big heading, a short text, two buttons and a photo."
 
-#: common/product/reviews.php:34
-#: common/product/reviews.php:63
+#: common/product/reviews.php:35
+#: common/product/reviews.php:64
 msgid "A customer"
 msgstr "A customer"
 
@@ -113,13 +112,13 @@ msgstr "Add %s more for free delivery"
 
 #: cart/module.php:105
 #: common/card.php:168
-#: common/product/buy.php:132
-#: common/product/buy.php:167
+#: common/product/buy.php:119
+#: common/product/buy.php:155
 msgid "Add to cart"
 msgstr "Add to cart"
 
 #: cart/module.php:104
-#: common/product/buy.php:27
+#: common/product/buy.php:28
 msgid "Added"
 msgstr "Added"
 
@@ -143,7 +142,7 @@ msgstr "All products"
 msgid "All your orders"
 msgstr "All your orders"
 
-#: common/product/buy.php:29
+#: common/product/buy.php:30
 msgid "Already set"
 msgstr "Already set"
 
@@ -221,7 +220,7 @@ msgstr "Button link"
 msgid "Buy again"
 msgstr "Buy again"
 
-#: common/product/buy.php:133
+#: common/product/buy.php:120
 msgid "Buy now"
 msgstr "Buy now"
 
@@ -288,7 +287,7 @@ msgstr "Checkout needs JavaScript. Please turn it on to place your order."
 msgid "Choose a category"
 msgstr "Choose a category"
 
-#: common/product/reviews.php:33
+#: common/product/reviews.php:34
 msgid "Choose a star rating or write a review"
 msgstr "Choose a star rating or write a review"
 
@@ -340,15 +339,15 @@ msgstr "Contact"
 msgid "Contact us"
 msgstr "Contact us"
 
-#: common/product/buy.php:155
+#: common/product/buy.php:143
 msgid "Copy link"
 msgstr "Copy link"
 
-#: common/product/buy.php:30
+#: common/product/buy.php:31
 msgid "Could not save that, try again"
 msgstr "Could not save that, try again"
 
-#: common/product/reviews.php:29
+#: common/product/reviews.php:30
 msgid "Could not send your review, try again"
 msgstr "Could not send your review, try again"
 
@@ -384,6 +383,7 @@ msgstr "Dark"
 
 #: common/header.php:62
 #: common/menu.php:51
+#: search.php:68
 #: sections.php:294
 msgid "Deals"
 msgstr "Deals"
@@ -427,7 +427,7 @@ msgstr "Discount"
 msgid "Download"
 msgstr "Download"
 
-#: common/product/buy.php:159
+#: common/product/buy.php:147
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -517,7 +517,7 @@ msgstr "Free"
 msgid "Free delivery on orders over %s"
 msgstr "Free delivery on orders over %s"
 
-#: common/card.php:183
+#: common/card.php:181
 #: common/card.php:58
 #: common/chips.php:21
 msgid "From %s"
@@ -595,8 +595,8 @@ msgstr "How to pay"
 
 #: common/chips.php:26
 #: common/filters.php:46
-#: common/product/buy.php:121
-#: common/product/buy.php:21
+#: common/product/buy.php:109
+#: common/product/buy.php:22
 msgid "In stock"
 msgstr "In stock"
 
@@ -640,7 +640,7 @@ msgid "Left"
 msgstr "Left"
 
 #: cart/module.php:110
-#: common/product/buy.php:128
+#: common/product/buy.php:115
 msgid "Less"
 msgstr "Less"
 
@@ -653,7 +653,7 @@ msgstr "Light"
 msgid "Line under the score"
 msgstr "Line under the score"
 
-#: common/product/buy.php:153
+#: common/product/buy.php:141
 msgid "Link copied"
 msgstr "Link copied"
 
@@ -707,7 +707,7 @@ msgid "Min"
 msgstr "Min"
 
 #: cart/module.php:111
-#: common/product/buy.php:130
+#: common/product/buy.php:117
 msgid "More"
 msgstr "More"
 
@@ -750,8 +750,8 @@ msgstr "No products match “%s”. Try a shorter word."
 msgid "No products match."
 msgstr "No products match."
 
-#: common/product/reviews.php:101
-#: common/product/reviews.php:107
+#: common/product/reviews.php:104
+#: common/product/reviews.php:110
 msgid "No reviews yet"
 msgstr "No reviews yet"
 
@@ -763,7 +763,7 @@ msgstr "None"
 msgid "Nothing saved yet."
 msgstr "Nothing saved yet."
 
-#: common/product/buy.php:134
+#: common/product/buy.php:121
 msgid "Notify me when it is back"
 msgstr "Notify me when it is back"
 
@@ -814,14 +814,14 @@ msgstr "One short line above the header. Leave empty to hide the bar."
 
 #: cart/checkout.php:72
 #: cart/module.php:109
-#: common/card.php:193
-#: common/product/buy.php:117
-#: common/product/buy.php:23
+#: common/card.php:190
+#: common/product/buy.php:105
+#: common/product/buy.php:24
 msgid "Only %d left"
 msgstr "Only %d left"
 
-#: common/product/buy.php:117
-#: common/product/buy.php:24
+#: common/product/buy.php:105
+#: common/product/buy.php:25
 msgid "Only %d left in %s"
 msgstr "Only %d left in %s"
 
@@ -853,9 +853,9 @@ msgstr "Order summary"
 msgid "Ordered"
 msgstr "Ordered"
 
-#: common/card.php:191
-#: common/product/buy.php:113
-#: common/product/buy.php:20
+#: common/card.php:188
+#: common/product/buy.php:101
+#: common/product/buy.php:21
 msgid "Out of stock"
 msgstr "Out of stock"
 
@@ -1007,7 +1007,7 @@ msgstr "Promise row"
 msgid "Qty %d"
 msgstr "Qty %d"
 
-#: common/product/buy.php:127
+#: common/product/buy.php:114
 msgid "Quantity"
 msgstr "Quantity"
 
@@ -1027,11 +1027,11 @@ msgstr "Quote %d: text"
 msgid "Raspberry"
 msgstr "Raspberry"
 
-#: common/product/reviews.php:78
+#: common/product/reviews.php:80
 msgid "Rate this product"
 msgstr "Rate this product"
 
-#: common/product/reviews.php:35
+#: common/product/reviews.php:36
 #: common/stars.php:19
 msgid "Rated %s out of 5"
 msgstr "Rated %s out of 5"
@@ -1074,7 +1074,7 @@ msgstr "Return an item"
 msgid "Returns"
 msgstr "Returns"
 
-#: common/product/reviews.php:77
+#: common/product/reviews.php:78
 #: sections.php:378
 msgid "Reviews"
 msgstr "Reviews"
@@ -1141,11 +1141,11 @@ msgstr "See all your orders"
 msgid "See your orders"
 msgstr "See your orders"
 
-#: common/product/reviews.php:133
+#: common/product/reviews.php:139
 msgid "Send review"
 msgstr "Send review"
 
-#: common/product/buy.php:153
+#: common/product/buy.php:141
 msgid "Share"
 msgstr "Share"
 
@@ -1185,8 +1185,8 @@ msgstr "Show"
 msgid "Show %d products"
 msgstr "Show %d products"
 
-#: common/product/reviews.php:115
-#: common/product/reviews.php:28
+#: common/product/reviews.php:118
+#: common/product/reviews.php:29
 #: search.php:162
 msgid "Show more"
 msgstr "Show more"
@@ -1224,7 +1224,7 @@ msgstr "Sign in to place your order. Your cart stays as it is."
 msgid "Sign in to see your order."
 msgstr "Sign in to see your order."
 
-#: common/product/reviews.php:138
+#: common/product/reviews.php:145
 msgid "Sign in to write a review"
 msgstr "Sign in to write a review"
 
@@ -1232,8 +1232,8 @@ msgstr "Sign in to write a review"
 msgid "Skip to content"
 msgstr "Skip to content"
 
-#: common/product/buy.php:125
-#: common/product/buy.php:22
+#: common/product/buy.php:123
+#: common/product/buy.php:23
 msgid "SKU %s"
 msgstr "SKU %s"
 
@@ -1307,7 +1307,7 @@ msgstr "Tax"
 msgid "Tax is worked out once you enter your address."
 msgstr "Tax is worked out once you enter your address."
 
-#: common/product/buy.php:144
+#: common/product/buy.php:132
 msgid "Tell me if the price drops"
 msgstr "Tell me if the price drops"
 
@@ -1338,11 +1338,11 @@ msgstr "Thank you, your order is placed. We will start on it when payment arrive
 msgid "Thank you, your order is placed. You pay when it arrives."
 msgstr "Thank you, your order is placed. You pay when it arrives."
 
-#: common/product/reviews.php:31
+#: common/product/reviews.php:32
 msgid "Thanks for your review"
 msgstr "Thanks for your review"
 
-#: common/product/reviews.php:30
+#: common/product/reviews.php:31
 msgid "Thanks, it shows once it is approved"
 msgstr "Thanks, it shows once it is approved"
 
@@ -1410,7 +1410,7 @@ msgstr "This page is not loading right now."
 msgid "Those items are no longer available"
 msgstr "Those items are no longer available"
 
-#: common/product/reviews.php:130
+#: common/product/reviews.php:136
 msgid "Title"
 msgstr "Title"
 
@@ -1422,7 +1422,6 @@ msgstr "Too many tries. Wait a minute and try again."
 msgid "Top bar"
 msgstr "Top bar"
 
-#: cart/checkout.php:112
 #: cart/checkout.php:96
 #: cart/order-card.php:226
 #: cart/order-card.php:321
@@ -1444,6 +1443,10 @@ msgstr "Try again"
 #: sections.php:326
 msgid "Up to four short promises with an icon, such as free delivery."
 msgstr "Up to four short promises with an icon, such as free delivery."
+
+#: cart/checkout.php:112
+msgid "View order summary"
+msgstr "View order summary"
 
 #: functions.php:719
 msgid "Visitors can still switch it with the button in the header."
@@ -1490,15 +1493,15 @@ msgstr "We do not deliver to this address yet."
 msgid "We will be back soon"
 msgstr "We will be back soon"
 
-#: common/product/buy.php:28
+#: common/product/buy.php:29
 msgid "We will e-mail you"
 msgstr "We will e-mail you"
 
-#: common/product/buy.php:144
+#: common/product/buy.php:132
 msgid "We will e-mail you if the price drops"
 msgstr "We will e-mail you if the price drops"
 
-#: common/product/buy.php:134
+#: common/product/buy.php:121
 msgid "We will e-mail you when it is back"
 msgstr "We will e-mail you when it is back"
 
@@ -1510,12 +1513,13 @@ msgid "Wishlist"
 msgstr "Wishlist"
 
 #: cart/order-card.php:365
-#: common/product/reviews.php:120
-#: common/product/reviews.php:78
+#: common/product/reviews.php:123
+#: common/product/reviews.php:126
+#: common/product/reviews.php:80
 msgid "Write a review"
 msgstr "Write a review"
 
-#: common/product/reviews.php:33
+#: common/product/reviews.php:34
 msgid "Write your review first"
 msgstr "Write your review first"
 
@@ -1527,7 +1531,7 @@ msgstr "Yes"
 msgid "Yes, cancel the order"
 msgstr "Yes, cancel the order"
 
-#: common/product/reviews.php:32
+#: common/product/reviews.php:33
 msgid "You already reviewed this"
 msgstr "You already reviewed this"
 
@@ -1579,7 +1583,7 @@ msgstr "Your orders"
 msgid "Your payment details never touch our server."
 msgstr "Your payment details never touch our server."
 
-#: common/product/reviews.php:123
+#: common/product/reviews.php:129
 msgid "Your rating"
 msgstr "Your rating"
 
@@ -1587,7 +1591,7 @@ msgstr "Your rating"
 msgid "Your recent orders"
 msgstr "Your recent orders"
 
-#: common/product/reviews.php:131
+#: common/product/reviews.php:137
 msgid "Your review"
 msgstr "Your review"
 

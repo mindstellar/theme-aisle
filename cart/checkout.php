@@ -109,7 +109,7 @@ $aisle_co_i18n   = [
             <h1><?php _e('Checkout', 'aisle'); ?></h1>
             <p class="co-top-err" data-top-err role="alert" tabindex="-1" hidden></p>
             <p class="co-open-orders" data-open-orders hidden></p>
-            <a class="co-top" href="#co-summary" data-co-top hidden><span><?php _e('Total', 'aisle'); ?></span><b class="num" data-co-top-total></b></a>
+            <a class="co-top" href="#co-summary" data-co-top hidden><span><?php _e('View order summary', 'aisle'); ?></span><b class="num" data-co-top-total></b></a>
 
             <section class="co-sec" data-step="contact">
                 <h2><i>1</i><?php _e('Contact', 'aisle'); ?></h2>

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.4
+
+- Shortened the phone product gallery and gave Buy now an outline.
+- Added labelled product colour swatches.
+- Named the sale page Deals and made its filters removable on phones.
+- Aligned card prices and removed the duplicate discount.
+- Hid automatic product tags on custom hero images.
+- Simplified catalogue pagination and hid completed progress bars.
+- Darkened light-mode form borders and brightened dark-mode borders.
+- Enlarged the cart quantity and Remove buttons.
+- Labelled the mobile checkout link “View order summary”.
+- Matched product image sizes to the card grid.
+- Simplified products’ empty review sections.
+- Ended the order progress line at the last completed step.
+
 ## 1.4.3
 
 ### Changed
