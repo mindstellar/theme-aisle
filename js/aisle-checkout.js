@@ -33,7 +33,7 @@
 
   /* The limit is on unpaid bank transfer orders only, so other gateways get no line. */
   function openOrdersFor(quote, gateway, T) {
-    return quote && gateway === 'offline' ? openOrdersNotice(quote.open_orders, T) : { text: '', blocking: false };
+    return quote && gateway === 'offline' && !needsNoPayment(quote) ? openOrdersNotice(quote.open_orders, T) : { text: '', blocking: false };
   }
   window.aisleOpenOrdersFor = openOrdersFor;
 
@@ -43,9 +43,12 @@
   }
   window.aislePlaceBlocked = placeBlocked;
 
-  /* The Place order button also waits for a gateway and for a request in flight. */
+  /* A quote with a total of 0 asks for no payment method. An older core does not say, so one is needed. */
+  function needsNoPayment(quote) { return !!quote && quote.needs_payment === false; }
+
+  /* The Place order button also waits for a gateway, unless none is needed, and for a request in flight. */
   function canPlace(s) {
-    return !s.busy && !!s.gateway && !placeBlocked(s);
+    return !s.busy && (!!s.gateway || needsNoPayment(s.quote)) && !placeBlocked(s);
   }
   window.aisleCanPlace = canPlace;
 
@@ -84,7 +87,7 @@
   var T = {
     required: 'This field is required.', free: 'Free', empty: 'Your cart is empty.', back: 'Back to the shop', qty: 'Qty %d',
     left: 'Only %d left', sold: 'Sold out', fix_cart: 'Some items need your attention. Change them in your cart.',
-    no_pay: 'No payment method is available right now.', fee: '+%s', placing: 'Placing your order…', place: 'Place order',
+    no_pay: 'No payment method is available right now.', free_pay: 'No payment needed.', fee: '+%s', placing: 'Placing your order…', place: 'Place order',
     failed: 'We could not place your order. Please try again.', quote_fail: 'We could not price your cart. Please try again.',
     unavail: 'That payment method is not available. Pick another.', see_orders: 'See your orders', redirect: 'Taking you to payment…',
     coupon_bad: 'Enter a valid coupon code.', offline: 'You are offline. Check your connection and try again.',
@@ -102,6 +105,7 @@
   var FIELDS = ['name', 'phone', 'line1', 'line2', 'postcode', 'city', 'state', 'country'];
   var elShip = form.querySelector('[data-shipping]');
   var elPay = form.querySelector('[data-gateways]');
+  var elFreePay = form.querySelector('[data-free-pay]');
   var elLines = form.querySelector('[data-lines]');
   var elTotals = form.querySelector('[data-totals]');
   var elAlert = form.querySelector('[data-alert]');
@@ -455,6 +459,10 @@
       var cost = amountNum(m.amount) > 0 ? amountText(m.amount) : T.free;
       elShip.appendChild(radio('ship', String(m.id), String(m.id) === shipping, String(m.label || ''), String(m.eta || ''), cost));
     });
+    if (needsNoPayment(quote)) {
+      elGwErr.hidden = true;
+      return restoreFocus(focus);
+    }
     var gws = Array.isArray(quote.gateways) ? quote.gateways : [];
     if (!gws.some(function (g) { return String(g.id) === gateway; })) {
       gateway = gws.length ? String(gws[0].id) : '';
@@ -464,10 +472,19 @@
       elPay.appendChild(radio('pay', String(g.id), String(g.id) === gateway, String(g.name || ''), '', fee));
     });
     if (!gws.length) elPay.appendChild(el('p', 'co-note', T.no_pay));
-    if (focus) {
-      var again = form.querySelector('input[type=radio][name="' + focus.split('=')[0] + '"][value="' + focus.split('=')[1] + '"]');
-      if (again) again.focus();
-    }
+    restoreFocus(focus);
+  }
+
+  function restoreFocus(focus) {
+    if (!focus) return;
+    var again = form.querySelector('input[type=radio][name="' + focus.split('=')[0] + '"][value="' + focus.split('=')[1] + '"]');
+    if (again) again.focus();
+  }
+
+  /* Written only when it changes, so a screen reader hears it once. */
+  function paintFreePay() {
+    var text = needsNoPayment(quote) ? T.free_pay : '';
+    if (elFreePay && elFreePay.textContent !== text) elFreePay.textContent = text;
   }
 
   function row(label, a, cls) {
@@ -659,12 +676,13 @@
     paintPriceNotes();
     paintLines();
     paintChoices();
+    paintFreePay();
     paintOpenOrders();
     paintTotals();
     paintCoupon();
     paintTaxNote();
     /* Only a card gateway takes payment details; bank transfer and cash on delivery do not. */
-    if (elSecure) elSecure.hidden = !gateway || gateway === 'offline' || gateway === 'cod';
+    if (elSecure) elSecure.hidden = !gateway || needsNoPayment(quote) || gateway === 'offline' || gateway === 'cod';
     if (quote && lineProblems()) showAlert(T.fix_cart);
     else if (quote) {
       var ship = problemList().filter(function (p) { return pointerOf(p) === '/shipping_method'; })[0];
@@ -737,7 +755,7 @@
         name: value('name'), phone: value('phone'), line1: value('line1'), line2: value('line2'), city: value('city'),
         state: value('state'), postcode: value('postcode'), country: value('country'), save: saveAddress()
       },
-      gateway: gateway,
+      gateway: needsNoPayment(quote) ? undefined : gateway || undefined,
       coupon: coupon || undefined
     };
     if (ships()) out.shipping_method = shipping;
@@ -835,7 +853,7 @@
       } else if (p === '/gateway') {
         var many = e.code === 'too_many_open' && e.message;
         var target = many && elTopErr ? elTopErr : elGwErr;
-        target.textContent = many ? String(e.message) + ' ' : T.unavail;
+        target.textContent = many ? String(e.message) + ' ' : String((e.code === 'required' && e.message) || T.unavail);
         var ordersUrl = many ? safeUrl(form.getAttribute('data-orders-url')) : '';
         if (ordersUrl) {
           var a = document.createElement('a');
@@ -871,7 +889,7 @@
     if (next && next.kind === 'redirect') {
       var url = safeUrl(next.payload);
       if (url) {
-        btnText.textContent = T.redirect;
+        if (!needsNoPayment(quote)) btnText.textContent = T.redirect;
         location.assign(url);
         return;
       }

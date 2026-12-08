@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Checkout asks for no payment method when the total is 0 (needs Shopclass 7.1.7).
+
 ## 1.4.4
 
 ### Changed

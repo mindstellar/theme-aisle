@@ -128,6 +128,10 @@ if (!function_exists('aisle_order_card')) {
         $paid      = aisle_order_paid($order);
         $delivered = aisle_order_date($ship['delivered_at'] ?? null, true);
 
+        if ($status === 'refunded' && $gateway === 'none') {
+            // Nothing was paid for a free order, so nothing was refunded.
+            $status = 'cancelled';
+        }
         switch ($status) {
             case 'shipped':
                 $pill = ['ship', 'truck', __('On the way', 'aisle')];

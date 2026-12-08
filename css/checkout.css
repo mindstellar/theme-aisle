@@ -40,6 +40,7 @@
 .sline small.low { color: var(--warn); font-weight: 600; }
 .sline .struck { color: var(--muted); text-decoration: line-through; }
 [data-totals] { display: grid; gap: 14px; }
+.co-free-pay { margin: 0; }
 .co-note { font-size: 12px; color: var(--muted); margin: 0; }
 .co-alert { overflow-wrap: anywhere; margin: 0; padding: 10px 12px; border-radius: var(--r-s); background: var(--brand-soft); color: var(--danger); font-size: 13px; font-weight: 600; }
 .secure { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); margin: 0; }

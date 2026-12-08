@@ -99,6 +99,7 @@ preg_match('#<button[^>]*data-place[^>]*>#', $html, $place);
 $checks = [
     'the checkout form posts'        => isset($form[0]) && str_contains($form[0], 'method="post"'),
     'Place order starts disabled'    => isset($place[0]) && preg_match('#\sdisabled[\s>]#', $place[0]) === 1,
+    'the payment step has its own line for an order that costs nothing' => preg_match('#data-step="payment".*<p[^>]*data-free-pay role="status"></p>#s', $html) === 1,
 ];
 $failed = 0;
 foreach ($checks as $what => $ok) {
