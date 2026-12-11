@@ -35,6 +35,8 @@
 .sline { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 14px; }
 .sline .im { position: relative; width: 56px; height: 64px; border-radius: 10px; background: var(--raised); }
 .sline img { width: 56px; height: 64px; object-fit: cover; border-radius: 10px; display: block; }
+.sline .im.ph { display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+.sline .im.ph > span { display: grid; }
 .sline .im em { position: absolute; top: -6px; inset-inline-end: -6px; background: var(--ink); color: var(--bg); font-style: normal; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; }
 .sline small { display: block; color: var(--muted); font-size: 13px; }
 .sline small.low { color: var(--warn); font-weight: 600; }
@@ -116,3 +118,17 @@
 .osc-address-save input { accent-color: var(--brand); width: 18px; height: 18px; margin: 0; }
 @media (max-width: 600px) { .osc-address-card { padding: 12px 14px; } }
 @media (prefers-reduced-motion: reduce) { .osc-address-card { transition: none; } }
+
+/* A guest's checkout: the sign-in line, the security check and the free-order notice. */
+.co-signin { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; margin: 0; padding: 12px 16px; border-radius: var(--r-m); background: var(--band); font-size: 14px; }
+.co-signin a { color: var(--ink); font-weight: 600; }
+.co-signin .ico { color: var(--muted); }
+.co-signin span { display: inline-flex; gap: 8px; align-items: center; }
+.radio[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.osc-captcha { display: grid; gap: 6px; max-width: 100%; overflow: hidden; }
+.osc-captcha-label { font-size: 13px; font-weight: 600; }
+.co-free { display: grid; gap: 10px; padding: 14px; border-radius: var(--r-m); background: var(--raised); border: 1px solid var(--line); font-size: 14px; }
+.co-free[hidden] { display: none; }
+.co-free b { font-size: 15px; }
+.co-free p { margin: 0; color: var(--muted); }
+.co-free .row { display: flex; flex-wrap: wrap; gap: 10px; }

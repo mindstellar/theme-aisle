@@ -59,6 +59,35 @@
     card.querySelectorAll('[data-cancel-order], [data-pay-order]').forEach(function (b) { b.remove(); });
   }
 
+  /* A guest's order page carries the link's key on the card's wrapper; the API takes it in the body. */
+  function guestKey(btn) {
+    var box = btn.closest ? btn.closest('[data-guest-key]') : null;
+    return box ? box.getAttribute('data-guest-key') || '' : '';
+  }
+
+  /* The route and request for pay or cancel: a guest's go to guest/orders with the key, a buyer's to account/orders. */
+  function orderCall(c, id, action, key) {
+    var headers = { Accept: 'application/json' };
+    headers[c.header] = c.token;
+    var init = { method: 'POST', headers: headers, credentials: 'same-origin' };
+    if (key) {
+      headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify({ key: key });
+    }
+    return { url: String(c.url).replace(/\/+$/, '') + '/' + (key ? 'guest' : 'account') + '/orders/' + id + '/' + action, init: init };
+  }
+  window.aisleOrderCall = orderCall;
+
+  /* The REST API answers 403 while it is off; a guest's pay or cancel then goes as the page's own post to core. */
+  function webPost(status, key, action) {
+    var f = status === 403 && key ? document.querySelector('form[data-guest-post]') : null;
+    if (!f || !f.elements || !f.elements.action) return false;
+    f.elements.action.value = action;
+    f.submit();
+    return true;
+  }
+  window.aisleWebPost = webPost;
+
   function safeUrl(u) {
     if (typeof u !== 'string' || u === '') return '';
     try {
@@ -82,14 +111,16 @@
     var c = apiConfig();
     if (!/^\d{1,10}$/.test(id) || !c) { say(T.pay_no); return; }
     btn.disabled = true;
-    var headers = { Accept: 'application/json' };
-    headers[c.header] = c.token;
-    fetch(String(c.url).replace(/\/+$/, '') + '/account/orders/' + id + '/pay', { method: 'POST', headers: headers, credentials: 'same-origin' })
+    var key = guestKey(btn);
+    var call = orderCall(c, id, 'pay', key);
+    fetch(call.url, call.init)
       .then(function (r) {
+        if (webPost(r.status, key, 'guest_pay')) return null;
         if (!r.ok) throw new Error('status ' + r.status);
         return r.json();
       })
       .then(function (j) {
+        if (j === null) return;
         var next = (j && j.next) || null;
         if (next && next.kind === 'redirect' && safeUrl(next.payload)) {
           location.assign(safeUrl(next.payload));
@@ -130,10 +161,11 @@
     var c = apiConfig();
     if (!c) { say(T.cancel_no); return; }
     btn.disabled = true;
-    var headers = { Accept: 'application/json' };
-    headers[c.header] = c.token;
-    fetch(String(c.url).replace(/\/+$/, '') + '/account/orders/' + id + '/cancel', { method: 'POST', headers: headers, credentials: 'same-origin' })
+    var key = guestKey(btn);
+    var call = orderCall(c, id, 'cancel', key);
+    fetch(call.url, call.init)
       .then(function (r) {
+        if (webPost(r.status, key, 'guest_cancel')) return;
         if (!r.ok) throw new Error('status ' + r.status);
         var card = btn.closest('[data-order]');
         if (card) markCancelled(card);

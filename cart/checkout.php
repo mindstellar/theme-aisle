@@ -11,12 +11,15 @@
 declare(strict_types=1);
 
 // Rendered by core's custom route. The page is a shell: the summary, delivery methods and payment
-// methods come from GET cart/quote, and the script places the order with POST account/orders.
+// methods come from GET cart/quote. A signed-in buyer's script places the order with POST
+// account/orders; a guest's posts to core's guest checkout, which asks for the captcha.
 
 $aisle_co_css = aisle_asset('css/checkout.css');
 $aisle_co_js  = aisle_asset('js/aisle-checkout.js');
 
-if (!osc_is_web_user_logged_in()) {
+$aisle_guest = !osc_is_web_user_logged_in() && aisle_guest_checkout();
+
+if (!osc_is_web_user_logged_in() && !$aisle_guest) {
     // Both links carry this page as `return`, so signing in or registering comes back here.
     ?>
 <link rel="stylesheet" href="<?php echo osc_esc_html($aisle_co_css); ?>">
@@ -34,7 +37,7 @@ if (!osc_is_web_user_logged_in()) {
     return;
 }
 
-$aisle_me   = (array) ((aisle_api('account') ?? [])['data'] ?? []);
+$aisle_me   = $aisle_guest ? [] : (array) ((aisle_api('account') ?? [])['data'] ?? []);
 $aisle_loc  = (array) ($aisle_me['location'] ?? []);
 $aisle_pick = static function ($place): string {
     if (is_array($place)) {
@@ -101,13 +104,19 @@ $aisle_co_i18n   = [
     'includes'   => __('Includes %1$s %2$s', 'aisle'),
     'tax_name'   => __('tax', 'aisle'),
     'tax_later'  => __('Tax is worked out once you enter your address.', 'aisle'),
+    'email_bad'  => __('Enter a valid e-mail address.', 'aisle'),
+    'captcha'    => __('Complete the security check, then place your order.', 'aisle'),
+    'bank_off'   => __('Not available: this e-mail has an unpaid bank transfer order.', 'aisle'),
 ];
 ?>
 <link rel="stylesheet" href="<?php echo osc_esc_html($aisle_co_css); ?>">
 <div class="wrap">
-    <form class="co" method="post" data-checkout data-order-url="<?php echo osc_esc_html($aisle_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
+    <form class="co" method="post" data-checkout<?php echo $aisle_guest ? ' data-guest data-guest-url="' . osc_esc_html((string) osc_core_url('billing_guest_checkout')) . '"' : ''; ?> data-order-url="<?php echo osc_esc_html($aisle_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
         <div class="co-steps">
             <h1><?php _e('Checkout', 'aisle'); ?></h1>
+            <?php if ($aisle_guest) { ?>
+                <p class="co-signin"><span><?php echo aisle_icon('user', true); ?><?php _e('Have an account? Sign in for a faster checkout.', 'aisle'); ?></span><a href="<?php echo osc_esc_html(osc_user_login_url(aisle_checkout_url())); ?>"><?php _e('Sign in', 'aisle'); ?></a></p>
+            <?php } ?>
             <p class="co-top-err" data-top-err role="alert" tabindex="-1" hidden></p>
             <p class="co-open-orders" data-open-orders hidden></p>
             <a class="co-top" href="#co-summary" data-co-top hidden><span><?php _e('View order summary', 'aisle'); ?></span><b class="num" data-co-top-total></b></a>
@@ -115,15 +124,23 @@ $aisle_co_i18n   = [
             <section class="co-sec" data-step="contact">
                 <h2><i>1</i><?php _e('Contact', 'aisle'); ?></h2>
                 <div class="fields">
+                    <?php if ($aisle_guest) { ?>
+                    <label class="field full" data-field="email"><?php _e('Email', 'aisle'); ?>
+                        <input type="email" name="email" value="" autocomplete="email" required>
+                        <span class="help"><?php _e('Your order updates and a link to this order go here. No account needed.', 'aisle'); ?></span>
+                        <span class="err" hidden></span>
+                    </label>
+                    <?php } else { ?>
                     <label class="field full"><?php _e('Email', 'aisle'); ?>
                         <input type="email" name="email" value="<?php echo osc_esc_html((string) ($aisle_me['email'] ?? osc_logged_user_email())); ?>" autocomplete="email" readonly>
                     </label>
+                    <?php } ?>
                 </div>
             </section>
 
             <section class="co-sec" data-step="address">
                 <h2><i>2</i><?php _e('Delivery address', 'aisle'); ?></h2>
-                <?php if (function_exists('osc_address_picker')) {
+                <?php if (!$aisle_guest && function_exists('osc_address_picker')) {
                     osc_address_picker();
                 } ?>
                 <div class="fields" data-address-form>
@@ -175,7 +192,7 @@ $aisle_co_i18n   = [
                         <span class="err" hidden></span>
                     </div>
                     <?php } ?>
-                    <?php if (function_exists('osc_address_save_field')) {
+                    <?php if (!$aisle_guest && function_exists('osc_address_save_field')) {
                         osc_address_save_field();
                     } ?>
                 </div>
@@ -220,6 +237,25 @@ $aisle_co_i18n   = [
             <div data-totals></div>
             <p class="co-note" data-tax-note hidden></p>
             <p class="co-alert" data-alert role="alert" hidden></p>
+            <?php if ($aisle_guest) {
+                ob_start();
+                osc_show_captcha('checkout');
+                $aisle_captcha = (string) ob_get_clean(); ?>
+                <div class="co-free" data-free-account hidden>
+                    <b><?php _e('Free orders need an account', 'aisle'); ?></b>
+                    <p><?php _e('Sign in or create an account to get these items. Your cart stays as it is.', 'aisle'); ?></p>
+                    <div class="row">
+                        <a class="btn btn-primary" href="<?php echo osc_esc_html(osc_user_login_url(aisle_checkout_url())); ?>"><?php _e('Sign in', 'aisle'); ?></a>
+                        <a class="btn btn-ghost" href="<?php echo osc_esc_html(osc_register_account_url(aisle_checkout_url())); ?>"><?php _e('Create an account', 'aisle'); ?></a>
+                    </div>
+                </div>
+                <?php if (trim($aisle_captcha) !== '') { ?>
+                    <div class="osc-captcha" data-captcha>
+                        <span class="osc-captcha-label"><?php _e('Security check', 'aisle'); ?></span>
+                        <?php echo $aisle_captcha; ?>
+                    </div>
+                <?php }
+            } ?>
             <button class="btn btn-primary btn-block" type="submit" data-place disabled>
                 <svg class="ico sm" aria-hidden="true"><use href="#i-lock"/></svg><span><?php _e('Place order', 'aisle'); ?></span>
             </button>

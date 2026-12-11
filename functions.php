@@ -50,6 +50,8 @@ osc_add_theme_support('chrome', [
     'account' => true,
 ]);
 osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false]);
+// The checkout and order pages serve a guest: core sends a guest's order links to this theme.
+osc_add_theme_support('guest-orders');
 // Core pages are styled by css/core-pages.css, so core skips its own sheet.
 osc_add_theme_support('core-styles', false);
 

@@ -98,3 +98,43 @@
   .oline { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; }
   .oline img, .oline .file { width: 56px; height: 56px; }
 }
+
+/* A guest's order page: one column, no account menu. */
+.gorder { max-width: 860px; padding-block: 24px 48px; }
+.gorder h1 { font-size: 32px; font-weight: 800; margin-bottom: 18px; overflow-wrap: anywhere; }
+.gorder-sent { margin: -6px 0 18px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.gorder-sent b { color: var(--ink); font-weight: 600; }
+.gorder-private { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+.gorder-private .ico { flex: none; margin-top: 2px; }
+.gone { display: grid; gap: 14px; justify-items: start; padding-block: 48px; max-width: 560px; }
+.gone h1 { font-size: 34px; font-weight: 800; overflow-wrap: anywhere; }
+.gone p { margin: 0; color: var(--muted); }
+.gone .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Core's "Create an account" block; the markup is core's, the look is Aisle's. */
+.osc-claim { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; align-items: center; padding: 22px; border-radius: var(--r-l); background: var(--band); margin-bottom: 18px; }
+.osc-claim h2 { font-size: 22px; font-weight: 700; }
+.osc-claim > h2, .osc-claim > p, .osc-claim > ul { grid-column: 1; }
+.osc-claim > .osc-claim-form { grid-column: 2; grid-row: 1 / span 3; align-self: center; justify-self: end; }
+.osc-claim ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.osc-claim li { display: flex; gap: 8px; align-items: center; }
+.osc-claim .osc-claim-tick { flex: none; color: var(--ok); }
+.osc-claim.sent > h2, .osc-claim.sent > p, .osc-claim.sent > .osc-claim-form { grid-column: 2; grid-row: auto; justify-self: start; }
+.osc-claim.sent > .osc-claim-ico { grid-column: 1; grid-row: 1 / span 3; align-self: start; width: 28px; height: 28px; color: var(--ok); }
+.osc-claim p { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 56ch; overflow-wrap: anywhere; }
+.osc-claim .osc-claim-form { margin: 0; }
+.osc-claim .osc-claim-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-pill); padding: 12px 22px; font: inherit; font-weight: 600; border: 1px solid transparent; background: var(--brand); color: var(--brand-ink); cursor: pointer; }
+.osc-claim .osc-claim-btn:hover { background: var(--brand-hover); }
+.osc-claim .osc-claim-btn:focus-visible, .osc-claim .osc-claim-again:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.osc-claim .osc-claim-again { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.osc-claim.sent { grid-template-columns: auto minmax(0, 1fr); background: var(--ok-soft); }
+.osc-claim.sent p { color: var(--ink); }
+@media (max-width: 600px) {
+  .gorder h1 { font-size: 26px; }
+  .gone h1 { font-size: 28px; }
+  .osc-claim { grid-template-columns: 1fr; padding: 18px; }
+  .osc-claim > .osc-claim-form { grid-column: 1; grid-row: auto; justify-self: stretch; }
+  .osc-claim.sent { grid-template-columns: auto minmax(0, 1fr); }
+  .osc-claim.sent > .osc-claim-form { grid-column: 2; justify-self: start; }
+  .osc-claim .osc-claim-btn { width: 100%; }
+}

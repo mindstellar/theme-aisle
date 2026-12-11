@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+### New
+
+- Guest checkout and a guest order page, on Shopclass 7.2 and later.
+
 ## 1.4.5
 
 ### Fixed

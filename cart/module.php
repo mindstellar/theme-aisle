@@ -25,6 +25,20 @@ osc_add_route('aisle-checkout', '^checkout/?(?:\?.*)?$', 'checkout', $aisle_chec
 osc_add_route('aisle-order', '^orders/(\d+)/?(?:\?.*)?$', 'orders/{id}', $aisle_order_file, false, 'orders', 'orders', 'Order');
 
 /**
+ * Whether a visitor with no account may check out: the site document says so and core has the guest
+ * helpers. An older core, or a shop with the setting off, keeps the sign-in page.
+ */
+function aisle_guest_checkout(): bool
+{
+    if (!function_exists('osc_billing_guest_account_offer') || !function_exists('osc_core_url')) {
+        return false;
+    }
+    $site = aisle_api('');
+
+    return (($site['data'] ?? $site)['guest_checkout'] ?? false) === true;
+}
+
+/**
  * Address of the checkout page.
  */
 function aisle_checkout_url(): string

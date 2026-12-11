@@ -36,7 +36,7 @@ Or copy this folder to `oc-content/themes/aisle/`. There is no build step.
 ## Features
 
 - Home sections: Hero banner, Category row, Products (deals, newest or one category, as a grid or a row), Promise row, Banner, Featured product, Reviews, Newsletter, and the core Rich text block.
-- Cart drawer on every page. `/checkout` needs a signed-in shopper and JavaScript. Prices, totals and stock come from the server.
+- Cart drawer on every page. `/checkout` needs JavaScript. A shopper may check out without an account when the shop allows it (Shopclass 7.2 and later, with a security check); otherwise it asks them to sign in. Prices, totals and stock come from the server.
 - Wishlist at `/wishlist`. Signed out, it stays in the browser and joins the account at sign-in.
 - Product reviews with a star rating, a comment, or both. Posting needs a sign-in.
 - Orders at `user/orders` and `/orders/<id>`. Paid digital files show a Download button when the `digital-goods` plugin is on with the "buyer" access rule.
