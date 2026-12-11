@@ -46,7 +46,7 @@ if ($aisle_guest_order !== null) {
         <?php $aisle_sent_to = (string) ($aisle_guest_order['buyer']['email'] ?? ''); ?>
         <p class="gorder-sent"><?php echo sprintf(osc_esc_html(__('We sent the order details to %s, with a link back to this page.', 'aisle')), '<b>' . osc_esc_html($aisle_sent_to !== '' ? $aisle_sent_to : __('your e-mail', 'aisle')) . '</b>'); ?></p>
         <div data-orders data-guest-key="<?php echo osc_esc_html($aisle_key); ?>">
-            <?php echo aisle_order_card($aisle_guest_order, $aisle_extras); ?>
+            <?php echo aisle_order_card($aisle_guest_order, $aisle_extras, ['key' => $aisle_key]); ?>
         </div>
         <?php // With the REST API off, Pay now and Cancel post this form to core's guest order actions instead. ?>
         <form class="nocsrf" method="post" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" data-guest-post hidden>

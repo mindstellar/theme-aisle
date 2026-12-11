@@ -40,6 +40,7 @@ Or copy this folder to `oc-content/themes/aisle/`. There is no build step.
 - Wishlist at `/wishlist`. Signed out, it stays in the browser and joins the account at sign-in.
 - Product reviews with a star rating, a comment, or both. Posting needs a sign-in.
 - Orders at `user/orders` and `/orders/<id>`. Paid digital files show a Download button when the `digital-goods` plugin is on with the "buyer" access rule.
+- Returns (Shopclass 7.2+, when the shop sets return days): the order card shows "Ask to return", the return status and the return window. Core draws the form and the status block; Aisle places and styles them. Older cores keep the help link.
 - The newsletter form sends nowhere until a plugin sets its address with the `aisle_newsletter_action` filter.
 - Each page prints a JSON block (`#aisle-page`). `js/aisle-track.js` turns it and the cart into GA4-named events (`view_item`, `add_to_cart`, `purchase` and others) on `window.aisleTrack` and the `aisle:track` document event. It sends nothing itself. The `analytics` plugin listens to them.
 
