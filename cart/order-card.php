@@ -223,7 +223,7 @@ if (!function_exists('aisle_order_card')) {
         $retHelper = function_exists('osc_billing_return_status') && function_exists('osc_billing_return_form');
         $retOn     = $goods && $retHelper && (!empty($retRule['allowed']) || $retLast !== null || $retUntil !== '');
         $retState  = $retLast !== null ? (string) ($retLast['state'] ?? '') : '';
-        $retCanAsk = $retOn && !empty($retRule['allowed']) && !in_array($retState, ['refused', 'refunded'], true);
+        $retCanAsk = $retOn && !empty($retRule['allowed']);
         $retClosed = $retOn && !$retCanAsk && $retLast === null && $retUntil !== '' && (int) strtotime($retUntil) < time();
         $retForm   = !$list && $retCanAsk && Params::getParamString('return') === '1';
         $retLink   = '';
