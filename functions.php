@@ -59,6 +59,7 @@ require_once AISLE_DIR . '/common/card.php';
 require_once AISLE_DIR . '/cart/module.php';
 require_once AISLE_DIR . '/sections.php';
 require_once AISLE_DIR . '/inc/text.php';
+require_once AISLE_DIR . '/inc/account-menu.php';
 
 if (!OC_ADMIN) {
     osc_add_filter('scripts_defer', static fn () => true);
@@ -112,12 +113,7 @@ function aisle_wishlist_url(): string
 }
 
 if (!OC_ADMIN) {
-    osc_add_filter('user_menu_filter', static function ($options) {
-        $options = is_array($options) ? $options : [];
-        $options[] = ['name' => __('Wishlist', 'aisle'), 'url' => aisle_wishlist_url(), 'class' => 'opt_wishlist'];
-
-        return $options;
-    });
+    osc_add_filter('user_menu_filter', 'aisle_account_menu', 30);
 }
 
 if (!OC_ADMIN) {

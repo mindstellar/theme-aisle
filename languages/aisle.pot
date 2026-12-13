@@ -16,7 +16,7 @@ msgstr ""
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: cart/order-card.php:335
+#: cart/order-card.php:339
 msgid "%1$s × %2$d"
 msgstr ""
 
@@ -92,7 +92,7 @@ msgstr ""
 msgid "A score and up to three customer quotes."
 msgstr ""
 
-#: functions.php:772
+#: functions.php:768
 msgid "A short line about the shop, under the logo."
 msgstr ""
 
@@ -100,7 +100,6 @@ msgstr ""
 msgid "A wide photo with a heading, a line of text and a button."
 msgstr ""
 
-#: cart/order-card.php:461
 #: common/header.php:57
 #: common/menu.php:57
 msgid "Account"
@@ -126,7 +125,7 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: functions.php:710
+#: functions.php:706
 msgid "Aisle"
 msgstr ""
 
@@ -146,7 +145,7 @@ msgstr ""
 msgid "Already set"
 msgstr ""
 
-#: functions.php:759
+#: functions.php:755
 msgid "Announcement bar"
 msgstr ""
 
@@ -166,7 +165,7 @@ msgstr ""
 msgid "Apply filters"
 msgstr ""
 
-#: cart/order-card.php:393
+#: cart/order-card.php:397
 msgid "Ask to return"
 msgstr ""
 
@@ -195,11 +194,11 @@ msgstr ""
 msgid "Banner"
 msgstr ""
 
-#: functions.php:690
+#: functions.php:686
 msgid "Below the footer links."
 msgstr ""
 
-#: functions.php:726
+#: functions.php:722
 msgid "Brand colour"
 msgstr ""
 
@@ -209,7 +208,7 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr ""
 
-#: functions.php:740
+#: functions.php:736
 msgid "Bricolage + Figtree (default)"
 msgstr ""
 
@@ -224,7 +223,7 @@ msgstr ""
 msgid "Button link"
 msgstr ""
 
-#: cart/order-card.php:405
+#: cart/order-card.php:409
 msgid "Buy again"
 msgstr ""
 
@@ -232,12 +231,12 @@ msgstr ""
 msgid "Buy now"
 msgstr ""
 
-#: cart/order-card.php:411
+#: cart/order-card.php:415
 msgid "Cancel order"
 msgstr ""
 
 #: cart/order-card.php:149
-#: cart/order-card.php:443
+#: cart/order-card.php:447
 msgid "Cancelled"
 msgstr ""
 
@@ -253,7 +252,7 @@ msgstr ""
 msgid "Cash on delivery available"
 msgstr ""
 
-#: functions.php:764
+#: functions.php:760
 msgid "Catalogue"
 msgstr ""
 
@@ -334,7 +333,7 @@ msgstr ""
 
 #: common/header.php:52
 #: common/menu.php:18
-#: functions.php:715
+#: functions.php:711
 msgid "Colour scheme"
 msgstr ""
 
@@ -386,12 +385,12 @@ msgstr ""
 msgid "Create an account"
 msgstr ""
 
-#: cart/order-card.php:421
+#: cart/order-card.php:425
 msgid "Credit note %1$s, %2$s"
 msgstr ""
 
 #: common/menu.php:21
-#: functions.php:719
+#: functions.php:715
 msgid "Dark"
 msgstr ""
 
@@ -429,7 +428,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: cart/order-card.php:287
+#: cart/order-card.php:291
 msgid "Digital download"
 msgstr ""
 
@@ -437,7 +436,7 @@ msgstr ""
 msgid "Discount"
 msgstr ""
 
-#: cart/order-card.php:309
+#: cart/order-card.php:313
 msgid "Download"
 msgstr ""
 
@@ -484,7 +483,7 @@ msgstr ""
 msgid "Fee"
 msgstr ""
 
-#: cart/order-card.php:292
+#: cart/order-card.php:296
 msgid "File"
 msgstr ""
 
@@ -495,33 +494,33 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
-#: functions.php:767
+#: functions.php:763
 msgid "Filters by option"
 msgstr ""
 
-#: functions.php:717
+#: functions.php:713
 msgid "Follow the visitor's device"
 msgstr ""
 
-#: functions.php:738
+#: functions.php:734
 msgid "Fonts"
 msgstr ""
 
-#: functions.php:689
-#: functions.php:771
+#: functions.php:685
+#: functions.php:767
 #: sections.php:448
 msgid "Footer"
 msgstr ""
 
-#: functions.php:772
+#: functions.php:768
 msgid "Footer note"
 msgstr ""
 
-#: functions.php:730
+#: functions.php:726
 msgid "Forest"
 msgstr ""
 
-#: functions.php:741
+#: functions.php:737
 msgid "Fraunces + Inter"
 msgstr ""
 
@@ -548,11 +547,11 @@ msgstr ""
 msgid "Full name"
 msgstr ""
 
-#: functions.php:825
+#: functions.php:821
 msgid "Full width"
 msgstr ""
 
-#: cart/order-card.php:414
+#: cart/order-card.php:418
 msgid "Get help"
 msgstr ""
 
@@ -602,7 +601,7 @@ msgstr ""
 msgid "Home page"
 msgstr ""
 
-#: functions.php:693
+#: functions.php:689
 msgid "Home page sections"
 msgstr ""
 
@@ -614,7 +613,7 @@ msgstr ""
 msgid "How many (4 to 12)"
 msgstr ""
 
-#: cart/order-card.php:380
+#: cart/order-card.php:384
 msgid "How to pay"
 msgstr ""
 
@@ -626,15 +625,15 @@ msgid "In stock"
 msgstr ""
 
 #: cart/checkout.php:104
-#: cart/order-card.php:362
+#: cart/order-card.php:366
 msgid "Includes %1$s %2$s"
 msgstr ""
 
-#: cart/order-card.php:402
+#: cart/order-card.php:406
 msgid "Invoice"
 msgstr ""
 
-#: cart/order-card.php:446
+#: cart/order-card.php:450
 msgid "Items added to your cart"
 msgstr ""
 
@@ -652,7 +651,7 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: functions.php:754
+#: functions.php:750
 msgid "Large"
 msgstr ""
 
@@ -670,7 +669,7 @@ msgid "Less"
 msgstr ""
 
 #: common/menu.php:20
-#: functions.php:718
+#: functions.php:714
 msgid "Light"
 msgstr ""
 
@@ -694,23 +693,23 @@ msgstr ""
 msgid "Listing number for the card (0 shows the first deal)"
 msgstr ""
 
-#: functions.php:747
+#: functions.php:743
 msgid "Logo"
 msgstr ""
 
-#: functions.php:753
+#: functions.php:749
 msgid "Logo height"
 msgstr ""
 
-#: functions.php:749
+#: functions.php:745
 msgid "Logo on dark"
 msgstr ""
 
-#: functions.php:712
+#: functions.php:708
 msgid "Look"
 msgstr ""
 
-#: functions.php:731
+#: functions.php:727
 msgid "Marigold"
 msgstr ""
 
@@ -718,7 +717,7 @@ msgstr ""
 msgid "Max"
 msgstr ""
 
-#: functions.php:754
+#: functions.php:750
 msgid "Medium"
 msgstr ""
 
@@ -800,7 +799,7 @@ msgstr ""
 msgid "Notify me when it is back"
 msgstr ""
 
-#: functions.php:729
+#: functions.php:725
 msgid "Ocean"
 msgstr ""
 
@@ -829,7 +828,7 @@ msgstr ""
 msgid "One category"
 msgstr ""
 
-#: functions.php:768
+#: functions.php:764
 msgid ""
 "One line per option, with its values after a colon. Example: Colour: "
 "Sunflower, Cherry, Navy"
@@ -839,7 +838,7 @@ msgstr ""
 msgid "One product with a heading and a few words beside it."
 msgstr ""
 
-#: functions.php:760
+#: functions.php:756
 msgid "One short line above the header. Leave empty to hide the bar."
 msgstr ""
 
@@ -856,11 +855,11 @@ msgstr ""
 msgid "Only %d left in %s"
 msgstr ""
 
-#: functions.php:749
+#: functions.php:745
 msgid "Optional. Used when the dark scheme is on."
 msgstr ""
 
-#: cart/order-card.php:246
+#: cart/order-card.php:250
 msgid "Order"
 msgstr ""
 
@@ -869,7 +868,7 @@ msgstr ""
 msgid "Order %s"
 msgstr ""
 
-#: cart/order-card.php:444
+#: cart/order-card.php:448
 msgid "Order cancelled"
 msgstr ""
 
@@ -908,15 +907,15 @@ msgstr ""
 msgid "Parcel"
 msgstr ""
 
-#: cart/order-card.php:332
+#: cart/order-card.php:336
 msgid "Parcel %d"
 msgstr ""
 
-#: cart/order-card.php:322
+#: cart/order-card.php:326
 msgid "Part of your order has shipped. The rest follows soon."
 msgstr ""
 
-#: cart/order-card.php:238
+#: cart/order-card.php:242
 msgid "Partly refunded"
 msgstr ""
 
@@ -928,7 +927,7 @@ msgstr ""
 msgid "Pay for or cancel an unpaid bank transfer order first."
 msgstr ""
 
-#: cart/order-card.php:396
+#: cart/order-card.php:400
 msgid "Pay now"
 msgstr ""
 
@@ -963,7 +962,7 @@ msgstr ""
 msgid "Place order"
 msgstr ""
 
-#: cart/order-card.php:253
+#: cart/order-card.php:257
 msgid "Placed"
 msgstr ""
 
@@ -971,7 +970,7 @@ msgstr ""
 msgid "Placing your order…"
 msgstr ""
 
-#: functions.php:732
+#: functions.php:728
 msgid "Plum"
 msgstr ""
 
@@ -1039,7 +1038,7 @@ msgid "Promise row"
 msgstr ""
 
 #: cart/checkout.php:74
-#: cart/order-card.php:287
+#: cart/order-card.php:291
 msgid "Qty %d"
 msgstr ""
 
@@ -1059,7 +1058,7 @@ msgstr ""
 msgid "Quote %d: text"
 msgstr ""
 
-#: functions.php:728
+#: functions.php:724
 msgid "Raspberry"
 msgstr ""
 
@@ -1072,7 +1071,7 @@ msgstr ""
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: cart/order-card.php:402
+#: cart/order-card.php:406
 msgid "Receipt"
 msgstr ""
 
@@ -1102,15 +1101,15 @@ msgstr ""
 msgid "Results for “%s”"
 msgstr ""
 
-#: cart/order-card.php:236
+#: cart/order-card.php:240
 msgid "Return accepted"
 msgstr ""
 
-#: cart/order-card.php:414
+#: cart/order-card.php:418
 msgid "Return an item"
 msgstr ""
 
-#: cart/order-card.php:236
+#: cart/order-card.php:240
 msgid "Return asked"
 msgstr ""
 
@@ -1118,7 +1117,7 @@ msgstr ""
 msgid "Returns"
 msgstr ""
 
-#: cart/order-card.php:388
+#: cart/order-card.php:392
 msgid "Returns for this order closed on %s."
 msgstr ""
 
@@ -1251,13 +1250,13 @@ msgstr ""
 msgid "Showing %1$d of %2$d"
 msgstr ""
 
-#: functions.php:774
+#: functions.php:770
 msgid ""
 "Shown as small tags under the footer note, separated by commas. Example: "
 "Visa, Mastercard, PayPal"
 msgstr ""
 
-#: functions.php:747
+#: functions.php:743
 msgid "Shown in the header and footer. Without it the shop name is used."
 msgstr ""
 
@@ -1294,7 +1293,7 @@ msgstr ""
 msgid "SKU %s"
 msgstr ""
 
-#: functions.php:754
+#: functions.php:750
 msgid "Small"
 msgstr ""
 
@@ -1344,7 +1343,7 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: functions.php:742
+#: functions.php:738
 msgid "System fonts"
 msgstr ""
 
@@ -1411,11 +1410,11 @@ msgstr ""
 msgid "The first deal"
 msgstr ""
 
-#: functions.php:744
+#: functions.php:740
 msgid "The fonts are served from your site. System fonts load no font file."
 msgstr ""
 
-#: functions.php:826
+#: functions.php:822
 msgid "The page uses the whole width of the content area."
 msgstr ""
 
@@ -1429,7 +1428,7 @@ msgid ""
 "search or pick a category."
 msgstr ""
 
-#: functions.php:694
+#: functions.php:690
 msgid "The sections of the home page, top to bottom."
 msgstr ""
 
@@ -1469,7 +1468,7 @@ msgstr ""
 msgid "This page is not loading right now."
 msgstr ""
 
-#: cart/order-card.php:447
+#: cart/order-card.php:451
 msgid "Those items are no longer available"
 msgstr ""
 
@@ -1486,20 +1485,20 @@ msgid "Top bar"
 msgstr ""
 
 #: cart/checkout.php:100
-#: cart/order-card.php:254
-#: cart/order-card.php:355
+#: cart/order-card.php:258
+#: cart/order-card.php:359
 msgid "Total"
 msgstr ""
 
-#: cart/order-card.php:342
-#: cart/order-card.php:399
+#: cart/order-card.php:346
+#: cart/order-card.php:403
 msgid "Track parcel"
 msgstr ""
 
 #: 404.php:26
 #: cart/checkout.php:87
 #: common/footer.php:73
-#: functions.php:188
+#: functions.php:184
 msgid "Try again"
 msgstr ""
 
@@ -1511,7 +1510,7 @@ msgstr ""
 msgid "View order summary"
 msgstr ""
 
-#: functions.php:721
+#: functions.php:717
 msgid "Visitors can still switch it with the button in the header."
 msgstr ""
 
@@ -1520,11 +1519,11 @@ msgid "Waiting"
 msgstr ""
 
 #: common/footer.php:29
-#: functions.php:774
+#: functions.php:770
 msgid "Ways to pay"
 msgstr ""
 
-#: cart/order-card.php:445
+#: cart/order-card.php:449
 msgid "We could not cancel this order. It may have been paid already."
 msgstr ""
 
@@ -1532,7 +1531,7 @@ msgstr ""
 msgid "We could not find that order in your account."
 msgstr ""
 
-#: functions.php:188
+#: functions.php:184
 msgid "We could not load this just now."
 msgstr ""
 
@@ -1544,7 +1543,7 @@ msgstr ""
 msgid "We could not price your cart. Please try again."
 msgstr ""
 
-#: cart/order-card.php:448
+#: cart/order-card.php:452
 msgid "We could not start the payment. Try again in a moment."
 msgstr ""
 
@@ -1574,12 +1573,11 @@ msgstr ""
 
 #: common/header.php:53
 #: common/menu.php:59
-#: functions.php:117
 #: wishlist.php:59
 msgid "Wishlist"
 msgstr ""
 
-#: cart/order-card.php:408
+#: cart/order-card.php:412
 #: common/product/reviews.php:123
 #: common/product/reviews.php:126
 #: common/product/reviews.php:80
@@ -1594,7 +1592,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: cart/order-card.php:411
+#: cart/order-card.php:415
 msgid "Yes, cancel the order"
 msgstr ""
 
@@ -1606,7 +1604,7 @@ msgstr ""
 msgid "You are offline. Check your connection and try again."
 msgstr ""
 
-#: cart/order-card.php:386
+#: cart/order-card.php:390
 msgid "You can ask to return items until %s."
 msgstr ""
 

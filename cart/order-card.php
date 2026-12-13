@@ -454,23 +454,12 @@ if (!function_exists('aisle_order_card')) {
     }
 
     /**
-     * The account nav on the theme's own account pages: core's list, drawn in Aisle's markup.
+     * The account nav on the theme's own account pages: core's menu, styled by the theme.
      *
-     * @param string $current `orders` or `wishlist`, for pages core cannot recognise
+     * @param string $current unused; core marks the current entry from each entry's `match`
      */
-    function aisle_account_nav(string $current): string
+    function aisle_account_nav(string $current = ''): string
     {
-        $items = osc_account_nav_items();
-        $here  = ['orders' => 'opt_billing_orders', 'wishlist' => 'opt_wishlist'][$current] ?? '';
-        $html  = '<nav class="acct-nav" aria-label="' . osc_esc_html(__('Account', 'aisle')) . '">';
-        foreach ($items as $item) {
-            if (empty($item['name']) || empty($item['url'])) {
-                continue;
-            }
-            $on    = !empty($item['current']) || ($here !== '' && ($item['class'] ?? '') === $here);
-            $html .= '<a' . ($on ? ' class="on" aria-current="page"' : '') . ' href="' . osc_esc_html((string) $item['url']) . '">' . osc_esc_html((string) $item['name']) . '</a>';
-        }
-
-        return $html . '</nav>';
+        return osc_account_nav();
     }
 }
