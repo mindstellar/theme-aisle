@@ -506,3 +506,7 @@ body:has(.oe-messenger) .foot { display: none; }
 @media (max-width: 720px) {
   .oe-page .oe-role-ask { grid-column: 1; grid-row: auto; justify-self: start; }
 }
+/* Core's own sheet is unlayered and hides the toggle, so showing it must be unlayered too. */
+@media (max-width: 60rem) {
+  :is(.oe-page, .acct) .oe-account-nav-toggle { display: flex; }
+}
