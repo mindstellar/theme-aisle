@@ -116,7 +116,7 @@ $aisle_order = is_array($aisle_body['data'] ?? null) ? $aisle_body['data'] : nul
 <link rel="stylesheet" href="<?php echo osc_esc_html($aisle_css); ?>">
 <div class="wrap">
     <div class="acct">
-        <?php echo aisle_account_nav('orders'); ?>
+        <?php echo osc_account_nav(); ?>
         <div>
             <?php if ($aisle_order === null && aisle_api_failed()) {
                 if (!headers_sent()) {

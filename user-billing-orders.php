@@ -43,7 +43,7 @@ foreach ($aisle_orders as $aisle_order) {
 <link rel="stylesheet" href="<?php echo osc_esc_html(aisle_asset('css/account.css')); ?>">
 <div class="wrap">
     <div class="acct">
-        <?php echo aisle_account_nav('orders'); ?>
+        <?php echo osc_account_nav(); ?>
         <div>
             <h1><?php _e('Your orders', 'aisle'); ?></h1>
             <?php if ($aisle_thanks !== '') { ?>

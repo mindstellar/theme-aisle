@@ -53,7 +53,7 @@ if ($aisle_in_account) {
 <link rel="stylesheet" href="<?php echo osc_esc_html(aisle_asset('css/account.css')); ?>">
 <div class="wrap">
     <div class="acct">
-        <?php echo aisle_account_nav('wishlist'); ?>
+        <?php echo osc_account_nav(); ?>
 <?php } ?>
 <div class="<?php echo $aisle_in_account ? '' : 'wrap '; ?>wishlist" data-wishlist-page data-url="<?php echo osc_esc_html(aisle_wishlist_url()); ?>" data-ids="<?php echo osc_esc_html(implode(',', array_map(static fn ($r): int => (int) $r['id'], $aisle_shown))); ?>">
     <h1><?php _e('Wishlist', 'aisle'); ?></h1>

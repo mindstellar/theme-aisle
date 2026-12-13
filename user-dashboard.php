@@ -31,7 +31,7 @@ $aisle_extras = aisle_order_extras($aisle_orders);
 <link rel="stylesheet" href="<?php echo osc_esc_html(aisle_asset('css/account.css')); ?>">
 <div class="wrap">
     <div class="acct">
-        <?php echo aisle_account_nav(''); ?>
+        <?php echo osc_account_nav(); ?>
         <div>
             <h1><?php _e('Your recent orders', 'aisle'); ?></h1>
             <?php osc_show_flash_message(); ?>

@@ -452,14 +452,4 @@ if (!function_exists('aisle_order_card')) {
             'pay_no'    => __('We could not start the payment. Try again in a moment.', 'aisle'),
         ];
     }
-
-    /**
-     * The account nav on the theme's own account pages: core's menu, styled by the theme.
-     *
-     * @param string $current unused; core marks the current entry from each entry's `match`
-     */
-    function aisle_account_nav(string $current = ''): string
-    {
-        return osc_account_nav();
-    }
 }
