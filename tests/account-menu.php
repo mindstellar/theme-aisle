@@ -9,7 +9,7 @@
  */
 
 /**
- * The account menu: Wishlist is added with its icon and route, and the order page lights "Your orders".
+ * The account menu: Wishlist is added with its icon and route; "Your orders" is left to core.
  * Usage:  php tests/account-menu.php
  */
 
@@ -42,7 +42,7 @@ $checks = [
     'the wishlist entry carries icon, order and route' => ($byCls['opt_wishlist']['icon'] ?? '') === 'heart'
         && ($byCls['opt_wishlist']['order'] ?? 0) === 35
         && ($byCls['opt_wishlist']['match'] ?? []) === ['route:aisle-wishlist'],
-    'the order page lights Your orders' => ($byCls['opt_billing_orders']['match'] ?? []) === ['route:aisle-order'],
+    'Your orders gets no match from the theme' => !isset($byCls['opt_billing_orders']['match']),
     'a bad filter input still yields a list' => count(aisle_account_menu('x')) === 1,
 ];
 

@@ -9,7 +9,7 @@
  */
 
 /**
- * Adds the Wishlist entry to the account menu and lets an order's own page light "Your orders".
+ * Adds the Wishlist entry to the account menu. Core lights "Your orders" on the order page from `order_url`.
  *
  * @param mixed $options entries from `user_menu_filter`
  *
@@ -18,11 +18,6 @@
 function aisle_account_menu($options): array
 {
     $options = is_array($options) ? $options : [];
-    foreach ($options as $i => $option) {
-        if (is_array($option) && ($option['class'] ?? '') === 'opt_billing_orders') {
-            $options[$i]['match'] = array_merge((array) ($option['match'] ?? []), ['route:aisle-order']);
-        }
-    }
     $options[] = [
         'name'  => __('Wishlist', 'aisle'),
         'url'   => aisle_wishlist_url(),
