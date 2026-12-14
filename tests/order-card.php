@@ -76,7 +76,15 @@ function osc_billing_orders_url(): string
 }
 function osc_is_web_user_logged_in(): bool
 {
-    return false;
+    return $GLOBALS['testSignedIn'] ?? false;
+}
+function osc_account_nav(): string
+{
+    return '';
+}
+function osc_enqueue_script(string $id): void
+{
+    $GLOBALS['testEnqueued'][] = $id;
 }
 function aisle_asset(string $file): string
 {
@@ -156,6 +164,11 @@ $guestOrder = ['id' => 7, 'number' => '#7', 'kind' => 'goods', 'status' => 'pend
 $listing = ['data' => [['id' => 4, 'product' => ['variants' => []], 'ext' => ['digital-goods' => ['downloads' => [['name' => 'a.pdf', 'url' => 'https://x.test/a.pdf']]]]]]];
 [$bare, $bareStatus, $bareReads] = $page(['id' => 7], ['guest/orders/7' => ['data' => $guestOrder]]);
 [$keyed, , $keyedReads] = $page(['id' => 7, 'key' => 'abc.def'], ['guest/orders/7' => ['data' => $guestOrder]]);
+$GLOBALS['testSignedIn'] = true;
+$GLOBALS['testEnqueued'] = [];
+[$mineHtml] = $page(['id' => 7, 'placed' => 1, 'pay' => 1], ['account/orders/7' => ['data' => ['buyer' => ['guest' => false]] + $guestOrder]]);
+$mineEnqueued = $GLOBALS['testEnqueued'];
+$GLOBALS['testSignedIn'] = false;
 $day  = 86400;
 $when = static fn (int $offset): string => gmdate('Y-m-d\\TH:i:s\\Z', time() + $offset);
 $base = ['id' => 7, 'number' => '#7', 'kind' => 'goods', 'status' => 'delivered', 'gateway' => ['id' => 'stripe', 'name' => 'Card'], 'paid_at' => '2026-12-01', 'lines' => [], 'return_policy' => ['allowed' => false, 'until' => null, 'lines' => []], 'returns' => []];
@@ -214,6 +227,7 @@ $checks += [
     'a free order reads Cancelled' => str_contains($card('none'), 'Cancelled') && !str_contains($card('none'), 'Refunded'),
     'a paid order reads Refunded'  => str_contains($card('stripe'), 'Refunded') && !str_contains($card('stripe'), 'Cancelled'),
     'a guest with a key gets the sign-in page too: the link opens core\'s page' => str_contains($keyed, 'Sign in to see your order.') && $keyedReads === [] && !str_contains($keyed, 'data-order='),
+    'a signed-in buyer\'s order page loads core\'s pay and cancel script' => $mineEnqueued === ['osc-order-actions'] && str_contains($mineHtml, 'data-order='),
     'no key and no sign-in is the sign-in page, with no read' => str_contains($bare, 'Sign in to see your order.') && $bareReads === [] && !str_contains($bare, 'data-order='),
 ];
 $failed = 0;

@@ -87,9 +87,14 @@ core.pending.shift()({ errors: [{ pointer: '/captcha', code: 'required', message
 await flush();
 assert.equal(alertBox.textContent, 'Complete the security check, then place your order.', 'a missing security check is said');
 await submit();
-core.pending.shift()({ errors: [{ pointer: '', code: 'failed', message: 'Too many tries. Wait a minute and try again.', status: 429 }] });
+core.pending.shift()({ errors: [{ pointer: '', code: 'failed', message: 'Too many tries. Wait a minute and try again.', status: 429 }], status: 429 });
 await flush();
 assert.equal(alertBox.textContent, 'Too many tries. Wait a minute and try again.', 'any other refusal shows its words');
+assert.equal(btn.disabled, false, 'and the buyer can try again');
+await submit();
+core.pending.shift()({ errors: [{ pointer: '/gateway', code: 'failed', message: 'Checkout is closed.' }], status: 403 });
+await flush();
+assert.equal(alertBox.textContent, 'Checkout is closed.', 'a non-422 answer shows core\'s message as it is');
 await submit();
 core.pending.shift()({ errors: [{ pointer: '/gateway', code: 'too_many_open', message: 'This e-mail already has an unpaid bank transfer order.' }] });
 await flush();

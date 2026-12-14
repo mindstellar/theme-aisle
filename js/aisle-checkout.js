@@ -821,7 +821,13 @@
     showAlert('');
     window.oscGuestCheckout.place(form, body()).then(function (res) {
       if (res.go) { guestSuccess(res); return; }
-      failure({ status: 422, json: { errors: res.errors || [] } });
+      var errs = res.errors || [];
+      if (res.status && res.status !== 422) {
+        setBusy(false);
+        showAlert(String((errs[0] && errs[0].message) || T.failed));
+        return;
+      }
+      failure({ status: 422, json: { errors: errs } });
     });
   }
 

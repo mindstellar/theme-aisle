@@ -48,16 +48,19 @@ function osc_is_web_user_logged_in(): bool
 {
     return $GLOBALS['testSignedIn'];
 }
-function osc_billing_guest_checkout(): bool
+function osc_billing_guest_checkout_enabled(): bool
 {
     return $GLOBALS['testGuestOn'] && !$GLOBALS['testSignedIn'];
 }
 function osc_billing_guest_checkout_fields(array $opts = []): void
 {
+    if (!osc_billing_guest_checkout_enabled()) {
+        return;
+    }
     $part = (string) ($opts['part'] ?? '');
     echo '<div data-guest-checkout data-part="' . $part . '">'
         . ($part === 'email' ? '<input type="email" name="email" data-guest-email>' : '')
-        . ($part === 'confirm' ? '<div data-guest-account hidden></div>' . ($GLOBALS['testCaptcha'] !== '' ? '<div data-guest-captcha></div>' : '') : '')
+        . ($part === 'notice' ? '<div data-guest-account hidden></div>' . ($GLOBALS['testCaptcha'] !== '' ? '<div data-guest-captcha></div>' : '') : '')
         . '</div>';
 }
 function aisle_icon(string $name, bool $small = false): string
@@ -139,8 +142,8 @@ $checks = [
     'core\'s sign-in line sits above the steps' => ($a = strpos($guestOn, 'data-part="signin"')) !== false && $a < strpos($guestOn, 'data-step="contact"'),
     'core\'s e-mail field is in the Contact step' => ($b = strpos($guestOn, 'data-part="email"')) !== false && $b > strpos($guestOn, 'data-step="contact"') && $b < strpos($guestOn, 'data-step="address"') && isset($guestEmail[0]) && !str_contains($guestEmail[0], 'readonly'),
     'no saved addresses, no Save box' => !str_contains($guestOn, 'data-address-picker') && !str_contains($guestOn, 'save_address'),
-    'core\'s notice and security check sit above Place order' => ($c = strpos($guestOn, 'data-part="confirm"')) !== false && $c < strpos($guestOn, 'data-place'),
-    'the theme prints no guest rules of its own' => !str_contains($guestOn, 'data-guest-url') && !str_contains($guestOn, 'data-free-account') && !str_contains($guestOn, 'osc-captcha'),
+    'core\'s notice and security check sit above Place order' => ($c = strpos($guestOn, 'data-part="notice"')) !== false && $c < strpos($guestOn, 'data-place'),
+    'the theme prints no guest rules of its own' => !str_contains($guestOn, 'data-guest-url') && !str_contains($guestOn, 'data-free-account') && !str_contains($guestOn, 'osc-guest-checkout-captcha'),
     'a guest with the setting off gets the sign-in gate' => str_contains($guestOff, 'co-gate') && !str_contains($guestOff, 'data-checkout'),
 ];
 $failed = 0;

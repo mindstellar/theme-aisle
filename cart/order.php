@@ -64,4 +64,5 @@ $aisle_order = is_array($aisle_body['data'] ?? null) ? $aisle_body['data'] : nul
     </div>
 </div>
 <script type="application/json" id="aisle-orders-i18n"><?php echo json_encode(aisle_orders_i18n(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE); ?></script>
+<?php osc_enqueue_script('osc-order-actions'); ?>
 <script src="<?php echo osc_esc_html(aisle_asset('js/aisle-orders.js')); ?>" defer></script>

@@ -17,7 +17,7 @@ declare(strict_types=1);
 $aisle_co_css = aisle_asset('css/checkout.css');
 $aisle_co_js  = aisle_asset('js/aisle-checkout.js');
 
-$aisle_guest = osc_billing_guest_checkout();
+$aisle_guest = osc_billing_guest_checkout_enabled();
 
 if (!osc_is_web_user_logged_in() && !$aisle_guest) {
     // Both links carry this page as `return`, so signing in or registering comes back here.
@@ -111,9 +111,7 @@ $aisle_co_i18n   = [
     <form class="co" method="post" data-checkout<?php echo $aisle_guest ? ' data-guest' : ''; ?> data-order-url="<?php echo osc_esc_html($aisle_order_url); ?>" data-orders-url="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>" data-shop="<?php echo osc_esc_html(osc_base_url()); ?>" novalidate>
         <div class="co-steps">
             <h1><?php _e('Checkout', 'aisle'); ?></h1>
-            <?php if ($aisle_guest) {
-                osc_billing_guest_checkout_fields(['part' => 'signin', 'return' => aisle_checkout_url()]);
-            } ?>
+            <?php osc_billing_guest_checkout_fields(['part' => 'signin', 'return' => aisle_checkout_url()]); ?>
             <p class="co-top-err" data-top-err role="alert" tabindex="-1" hidden></p>
             <p class="co-open-orders" data-open-orders hidden></p>
             <a class="co-top" href="#co-summary" data-co-top hidden><span><?php _e('View order summary', 'aisle'); ?></span><b class="num" data-co-top-total></b></a>
@@ -230,9 +228,7 @@ $aisle_co_i18n   = [
             <div data-totals></div>
             <p class="co-note" data-tax-note hidden></p>
             <p class="co-alert" data-alert role="alert" hidden></p>
-            <?php if ($aisle_guest) {
-                osc_billing_guest_checkout_fields(['part' => 'confirm', 'return' => aisle_checkout_url()]);
-            } ?>
+            <?php osc_billing_guest_checkout_fields(['part' => 'notice', 'return' => aisle_checkout_url()]); ?>
             <button class="btn btn-primary btn-block" type="submit" data-place disabled>
                 <svg class="ico sm" aria-hidden="true"><use href="#i-lock"/></svg><span><?php _e('Place order', 'aisle'); ?></span>
             </button>
