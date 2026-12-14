@@ -632,9 +632,9 @@
     });
   }
 
-  /* The last order's answers fill empty fields once, so a returning buyer need not retype a tax number. */
+  /* The last order's answers fill empty fields once, so a returning buyer need not retype a tax number. A guest has no orders to read. */
   function loadPrefill() {
-    if (prefilled || !fieldDefs.length) return;
+    if (prefilled || guest || !fieldDefs.length) return;
     var c = apiConfig();
     if (!c) return;
     prefilled = true;

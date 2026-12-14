@@ -188,7 +188,6 @@ $closed   = $draw(['return_policy' => ['allowed' => false, 'until' => $when(-3 *
 $askedCard = $draw($ask);
 $formCard  = $draw($ask, [], ['return' => '1']);
 $listCard  = $draw($ask, ['link' => true], ['return' => '1']);
-$guestCard = $draw($ask, ['key' => 'k.1~x']);
 $noAsk     = $draw($base);
 $notAllowed = $draw(['return_policy' => ['allowed' => false, 'until' => $when(5 * $day), 'lines' => []]] + $base);
 $withdrawnOnly = $draw(['returns' => [$ret('withdrawn')]] + $ask);
@@ -216,9 +215,8 @@ $checks = $hasHelpers ? [
     'refunded while core allows another: Ask to return too' => str_contains($refundedAsk, '>Ask to return</a>') && str_contains($refundedAsk, 'You can ask to return items until'),
     'the refunded return\'s credit note is left to core\'s block, another note still shows' => !str_contains($refundedAsk, 'Credit note CN-9') && str_contains($refundedAsk, 'Credit note CN-8'),
     'a withdrawn return counts for nothing' => !str_contains($withdrawnOnly, 'Return asked') && str_contains($withdrawnOnly, 'Ask to return'),
-    'a guest\'s link keeps the key' => str_contains($guestCard, 'href="/orders/7?key=k.1~x&amp;return=1#osc-return"'),
     'Ask to return is the one primary button: Track parcel turns ghost beside it' => str_contains($draw(['shipping' => ['tracking_url' => 'https://t.test/1']] + $ask), 'btn btn-ghost" href="https://t.test/1"') && str_contains($draw(['shipping' => ['tracking_url' => 'https://t.test/1']] + $base), 'btn btn-primary" href="https://t.test/1"'),
-    'an account link carries no key' => !str_contains($askedCard, 'key='),
+    'the link carries no key, even when one is passed' => !str_contains($askedCard, 'key=') && !str_contains($draw($ask, ['key' => 'k.1~x']), 'key='),
 ] : [
     'old core: no Ask to return, no window line, no blocks' => !str_contains($askedCard, 'Ask to return') && !str_contains($askedCard, 'ret-window') && !str_contains($formCard, 'osc-return') && !str_contains($asked, 'osc-return-status'),
     'old core: a delivered order keeps Return an item' => str_contains($askedCard, 'Return an item') && !str_contains($asked, 'Return asked'),

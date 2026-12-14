@@ -51,7 +51,7 @@ vm.runInNewContext(code, {
 });
 const flush = () => new Promise((r) => setImmediate(r));
 const plain = (o) => JSON.parse(JSON.stringify(o));
-const data = { lines: [{ variant: 5, qty: 1, listing: { title: 'Mug' }, amount: '10.00', available: true }], needs_shipping: false, shipping_methods: [], problems: [], gateways: [{ id: 'cod', name: 'Cash on delivery' }, { id: 'offline', name: 'Bank transfer' }], totals: { subtotal: '10.00', total: '10.00' } };
+const data = { lines: [{ variant: 5, qty: 1, listing: { title: 'Mug' }, amount: '10.00', available: true }], needs_shipping: false, shipping_methods: [], problems: [], gateways: [{ id: 'cod', name: 'Cash on delivery' }, { id: 'offline', name: 'Bank transfer' }], totals: { subtotal: '10.00', total: '10.00' }, checkout_fields: [{ id: 'tax_id', label: 'Tax number' }] };
 
 assert.equal(win.aisleGuestOrder, undefined, 'the guest rules are not in the theme');
 assert.equal(win.aisleCaptchaAnswered, undefined);
@@ -63,6 +63,7 @@ if (calls.length > 1) { calls[1].resolve({ data }); await flush(); }
 assert.ok(core.quoted.length > 0, 'core sees every painted quote');
 assert.equal(core.quoted.at(-1).totals.total, '10.00', 'with the quote itself');
 assert.equal(btn.hidden, false, 'Place order shows while core does not block');
+assert.ok(!calls.some((c) => c.url.pathname.endsWith('/account/orders')), 'a guest never asks for the last order\'s answers');
 
 const submit = async () => {
   (listeners.submit || []).forEach((fn) => fn({ preventDefault() {} }));

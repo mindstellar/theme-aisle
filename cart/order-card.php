@@ -229,7 +229,7 @@ if (!function_exists('aisle_order_card')) {
         $retLink   = '';
         if ($retCanAsk) {
             $retLink = (string) osc_route_url('aisle-order', ['id' => $id]);
-            $retLink .= (str_contains($retLink, '?') ? '&' : '?') . (!empty($opts['key']) ? 'key=' . rawurlencode((string) $opts['key']) . '&' : '') . 'return=1#osc-return';
+            $retLink .= (str_contains($retLink, '?') ? '&' : '?') . 'return=1#osc-return';
         }
         $retNote = $retOn && !$list && $retState === 'refunded' ? (string) ($retLast['refund']['number'] ?? '') : '';
         if ($retNote !== '') {
