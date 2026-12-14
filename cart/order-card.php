@@ -229,7 +229,7 @@ if (!function_exists('aisle_order_card')) {
         $retLink   = '';
         if ($retCanAsk) {
             $retLink = (string) osc_route_url('aisle-order', ['id' => $id]);
-            $retLink .= (str_contains($retLink, '?') ? '&' : '?') . (!empty($opts['key']) ? 'key=' . rawurlencode((string) $opts['key']) . '&' : '') . 'return=1#osc-return';
+            $retLink .= (str_contains($retLink, '?') ? '&' : '?') . 'return=1#osc-return';
         }
         $retNote = $retOn && !$list && $retState === 'refunded' ? (string) ($retLast['refund']['number'] ?? '') : '';
         if ($retNote !== '') {
@@ -451,26 +451,5 @@ if (!function_exists('aisle_order_card')) {
             'again_no'  => __('Those items are no longer available', 'aisle'),
             'pay_no'    => __('We could not start the payment. Try again in a moment.', 'aisle'),
         ];
-    }
-
-    /**
-     * The account nav on the theme's own account pages: core's list, drawn in Aisle's markup.
-     *
-     * @param string $current `orders` or `wishlist`, for pages core cannot recognise
-     */
-    function aisle_account_nav(string $current): string
-    {
-        $items = osc_account_nav_items();
-        $here  = ['orders' => 'opt_billing_orders', 'wishlist' => 'opt_wishlist'][$current] ?? '';
-        $html  = '<nav class="acct-nav" aria-label="' . osc_esc_html(__('Account', 'aisle')) . '">';
-        foreach ($items as $item) {
-            if (empty($item['name']) || empty($item['url'])) {
-                continue;
-            }
-            $on    = !empty($item['current']) || ($here !== '' && ($item['class'] ?? '') === $here);
-            $html .= '<a' . ($on ? ' class="on" aria-current="page"' : '') . ' href="' . osc_esc_html((string) $item['url']) . '">' . osc_esc_html((string) $item['name']) . '</a>';
-        }
-
-        return $html . '</nav>';
     }
 }

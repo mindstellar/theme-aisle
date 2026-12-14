@@ -10,8 +10,7 @@
 
 /**
  * cart/order-card.php: a free order taken back reads Cancelled, a paid one Refunded.
- * cart/order.php: a guest opens an order by its key; a bad key, an old key and a missing order
- * all read the same "gone" page.
+ * cart/order.php: a visitor with no account gets the sign-in page and no read (a guest's link opens core's page).
  * The return pills, window line, links and core's two blocks, for each state, and on a core without them.
  * Usage:  php tests/order-card.php
  */
@@ -77,7 +76,15 @@ function osc_billing_orders_url(): string
 }
 function osc_is_web_user_logged_in(): bool
 {
-    return false;
+    return $GLOBALS['testSignedIn'] ?? false;
+}
+function osc_account_nav(): string
+{
+    return '';
+}
+function osc_enqueue_script(string $id): void
+{
+    $GLOBALS['testEnqueued'][] = $id;
 }
 function aisle_asset(string $file): string
 {
@@ -155,24 +162,13 @@ $guestOrder = ['id' => 7, 'number' => '#7', 'kind' => 'goods', 'status' => 'pend
     ['kind' => 'item', 'title' => 'Mug', 'qty' => 1, 'listing' => ['id' => 4], 'amount' => ['formatted' => '10']],
 ]];
 $listing = ['data' => [['id' => 4, 'product' => ['variants' => []], 'ext' => ['digital-goods' => ['downloads' => [['name' => 'a.pdf', 'url' => 'https://x.test/a.pdf']]]]]]];
-[$open, $openStatus, $openReads] = $page(['id' => 7, 'key' => 'abc.def', 'placed' => 1], ['guest/orders/7' => ['data' => $guestOrder], 'listings' => $listing]);
-$paidOrder = ['status' => 'paid', 'paid_at' => '2026-12-01', 'can_pay' => false] + $guestOrder;
-[$paidPage] = $page(['id' => 7, 'key' => 'abc.def'], ['guest/orders/7' => ['data' => $paidOrder], 'listings' => $listing]);
-$withFiles = aisle_order_card($paidOrder, ['variants' => [], 'downloads' => [4 => [['name' => 'a.pdf', 'url' => 'https://x.test/a.pdf']]]]);
-[$gone, $goneStatus, $goneReads] = $page(['id' => 7, 'key' => 'bad'], []);
 [$bare, $bareStatus, $bareReads] = $page(['id' => 7], ['guest/orders/7' => ['data' => $guestOrder]]);
-[$odd, $oddStatus, $oddReads]    = $page(['id' => 7, 'key' => '"><script>'], ['guest/orders/7' => ['data' => $guestOrder]]);
-$warned = false;
-set_error_handler(static function () use (&$warned): bool {
-    $warned = true;
-
-    return true;
-});
-[, , $listReads] = $page(['id' => 7, 'key' => ['x']], ['guest/orders/7' => ['data' => $guestOrder]]);
-restore_error_handler();
-$noBuyer = $guestOrder;
-unset($noBuyer['buyer']);
-[$older] = $page(['id' => 7, 'key' => 'abc.def'], ['guest/orders/7' => ['data' => $noBuyer], 'listings' => $listing]);
+[$keyed, , $keyedReads] = $page(['id' => 7, 'key' => 'abc.def'], ['guest/orders/7' => ['data' => $guestOrder]]);
+$GLOBALS['testSignedIn'] = true;
+$GLOBALS['testEnqueued'] = [];
+[$mineHtml] = $page(['id' => 7, 'placed' => 1, 'pay' => 1], ['account/orders/7' => ['data' => ['buyer' => ['guest' => false]] + $guestOrder]]);
+$mineEnqueued = $GLOBALS['testEnqueued'];
+$GLOBALS['testSignedIn'] = false;
 $day  = 86400;
 $when = static fn (int $offset): string => gmdate('Y-m-d\\TH:i:s\\Z', time() + $offset);
 $base = ['id' => 7, 'number' => '#7', 'kind' => 'goods', 'status' => 'delivered', 'gateway' => ['id' => 'stripe', 'name' => 'Card'], 'paid_at' => '2026-12-01', 'lines' => [], 'return_policy' => ['allowed' => false, 'until' => null, 'lines' => []], 'returns' => []];
@@ -192,13 +188,11 @@ $closed   = $draw(['return_policy' => ['allowed' => false, 'until' => $when(-3 *
 $askedCard = $draw($ask);
 $formCard  = $draw($ask, [], ['return' => '1']);
 $listCard  = $draw($ask, ['link' => true], ['return' => '1']);
-$guestCard = $draw($ask, ['key' => 'k.1~x']);
 $noAsk     = $draw($base);
 $notAllowed = $draw(['return_policy' => ['allowed' => false, 'until' => $when(5 * $day), 'lines' => []]] + $base);
 $withdrawnOnly = $draw(['returns' => [$ret('withdrawn')]] + $ask);
 $refusedAsk  = $draw(['returns' => [$ret('refused')]] + $ask);
 $refundedAsk = $draw(['returns' => [['refund' => ['number' => 'CN-9']] + $ret('refunded')], 'documents' => [['type' => 'credit_note', 'number' => 'CN-9', 'url' => '/cn/9', 'total' => ['formatted' => '10']], ['type' => 'credit_note', 'number' => 'CN-8', 'url' => '/cn/8', 'total' => ['formatted' => '5']]]] + $ask);
-[$guestPage] = $page(['id' => 7, 'key' => 'abc.def'], ['guest/orders/7' => ['data' => ['status' => 'delivered'] + $ask + $guestOrder], 'listings' => $listing]);
 $hasHelpers = function_exists('osc_billing_return_status');
 $checks = $hasHelpers ? [
     'ask: the first action is Ask to return, a link to the order page with return=1' => (bool) preg_match('#<div class="order-a">\s*<a class="btn btn-primary" href="/orders/7\?return=1\#osc-return">Ask to return</a>#', $askedCard),
@@ -221,10 +215,8 @@ $checks = $hasHelpers ? [
     'refunded while core allows another: Ask to return too' => str_contains($refundedAsk, '>Ask to return</a>') && str_contains($refundedAsk, 'You can ask to return items until'),
     'the refunded return\'s credit note is left to core\'s block, another note still shows' => !str_contains($refundedAsk, 'Credit note CN-9') && str_contains($refundedAsk, 'Credit note CN-8'),
     'a withdrawn return counts for nothing' => !str_contains($withdrawnOnly, 'Return asked') && str_contains($withdrawnOnly, 'Ask to return'),
-    'a guest\'s link keeps the key' => str_contains($guestCard, 'href="/orders/7?key=k.1~x&amp;return=1#osc-return"'),
     'Ask to return is the one primary button: Track parcel turns ghost beside it' => str_contains($draw(['shipping' => ['tracking_url' => 'https://t.test/1']] + $ask), 'btn btn-ghost" href="https://t.test/1"') && str_contains($draw(['shipping' => ['tracking_url' => 'https://t.test/1']] + $base), 'btn btn-primary" href="https://t.test/1"'),
-    'an account link carries no key' => !str_contains($askedCard, 'key='),
-    'the guest page puts the key on Ask to return' => str_contains($guestPage, 'href="/orders/7?key=abc.def&amp;return=1#osc-return"'),
+    'the link carries no key, even when one is passed' => !str_contains($askedCard, 'key=') && !str_contains($draw($ask, ['key' => 'k.1~x']), 'key='),
 ] : [
     'old core: no Ask to return, no window line, no blocks' => !str_contains($askedCard, 'Ask to return') && !str_contains($askedCard, 'ret-window') && !str_contains($formCard, 'osc-return') && !str_contains($asked, 'osc-return-status'),
     'old core: a delivered order keeps Return an item' => str_contains($askedCard, 'Return an item') && !str_contains($asked, 'Return asked'),
@@ -232,23 +224,9 @@ $checks = $hasHelpers ? [
 $checks += [
     'a free order reads Cancelled' => str_contains($card('none'), 'Cancelled') && !str_contains($card('none'), 'Refunded'),
     'a paid order reads Refunded'  => str_contains($card('stripe'), 'Refunded') && !str_contains($card('stripe'), 'Cancelled'),
-    'with its key the order is read from the guest route' => $openReads[0] === 'guest/orders/7?key=abc.def',
-    'and never from the account route' => !in_array('account/orders/7', $openReads, true),
-    'the card is drawn, with Pay now and Cancel' => str_contains($open, 'data-pay-order="7"') && str_contains($open, 'data-cancel-order="7"'),
-    'the key rides on the card\'s wrapper for the script' => str_contains($open, 'data-guest-key="abc.def"'),
-    'it names the e-mail the details went to, escaped' => str_contains($open, 'We sent the order details to <b>anna&lt;b&gt;@example.com</b>'),
-    'a core with no buyer on the read says your e-mail' => str_contains($older, 'We sent the order details to <b>your e-mail</b>'),
-    'the form for pay and cancel while the API is off carries the order, its key and CSRF' => (bool) preg_match('#<form class="nocsrf" method="post" action="/index.php" data-guest-post hidden>.*name="CSRFToken".*name="action" value="".*name="id" value="7".*name="key" value="abc.def"#s', $open),
-    'a key sent as a list reads nothing and warns of nothing' => $listReads === [] && !$warned,
-    'it shows the thank-you line' => str_contains($open, 'acct-thanks'),
-    'core\'s account block is placed' => str_contains($open, 'class="osc-claim"'),
-    'the privacy line is there' => str_contains($open, 'Anyone with the link to this page can see this order.'),
-    'no account menu and no All your orders' => !str_contains($open, 'acct-nav') && !str_contains($open, 'All your orders'),
-    'downloads are not listed, though a signed-in buyer\'s paid card would list them' => str_contains($withFiles, 'a.pdf') && !str_contains($paidPage, 'a.pdf') && !str_contains($paidPage, 'Digital download'),
-    'a bad key reads the gone page' => str_contains($gone, 'This link no longer works') && !str_contains($gone, 'data-order=') && $goneStatus === 404,
-    'a missing order looks the same' => $gone === $page(['id' => 99, 'key' => 'bad'], [])[0],
+    'a guest with a key gets the sign-in page too: the link opens core\'s page' => str_contains($keyed, 'Sign in to see your order.') && $keyedReads === [] && !str_contains($keyed, 'data-order='),
+    'a signed-in buyer\'s order page loads core\'s pay and cancel script' => $mineEnqueued === ['osc-order-actions'] && str_contains($mineHtml, 'data-order='),
     'no key and no sign-in is the sign-in page, with no read' => str_contains($bare, 'Sign in to see your order.') && $bareReads === [] && !str_contains($bare, 'data-order='),
-    'a key with markup in it is not read' => $oddReads === [] && !str_contains($odd, '<script>'),
 ];
 $failed = 0;
 foreach ($checks as $what => $ok) {

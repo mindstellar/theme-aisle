@@ -48,9 +48,20 @@ function osc_is_web_user_logged_in(): bool
 {
     return $GLOBALS['testSignedIn'];
 }
-function aisle_guest_checkout(): bool
+function osc_billing_guest_checkout_enabled(): bool
 {
-    return $GLOBALS['testGuestOn'];
+    return $GLOBALS['testGuestOn'] && !$GLOBALS['testSignedIn'];
+}
+function osc_billing_guest_checkout_fields(array $opts = []): void
+{
+    if (!osc_billing_guest_checkout_enabled()) {
+        return;
+    }
+    $part = (string) ($opts['part'] ?? '');
+    echo '<div data-guest-checkout data-part="' . $part . '">'
+        . ($part === 'email' ? '<input type="email" name="email" data-guest-email>' : '')
+        . ($part === 'notice' ? '<div data-guest-account hidden></div>' . ($GLOBALS['testCaptcha'] !== '' ? '<div data-guest-captcha></div>' : '') : '')
+        . '</div>';
 }
 function aisle_icon(string $name, bool $small = false): string
 {
@@ -59,14 +70,6 @@ function aisle_icon(string $name, bool $small = false): string
 function aisle_checkout_url(): string
 {
     return '/checkout';
-}
-function osc_core_url(string $name, array $args = []): string
-{
-    return '/index.php?page=billing&action=guest_checkout';
-}
-function osc_show_captcha(string $context = ''): void
-{
-    echo $GLOBALS['testCaptcha'];
 }
 function aisle_api(string $path, array $query = []): ?array
 {
@@ -134,15 +137,13 @@ $checks = [
     'the checkout form posts'        => isset($form[0]) && str_contains($form[0], 'method="post"'),
     'Place order starts disabled'    => isset($place[0]) && preg_match('#\sdisabled[\s>]#', $place[0]) === 1,
     'the payment step has its own line for an order that costs nothing' => preg_match('#data-step="payment".*<p[^>]*data-free-pay role="status"></p>#s', $html) === 1,
-    'a signed-in buyer\'s page is not a guest page' => !str_contains($form[0], 'data-guest-url') && !str_contains($html, 'data-captcha') && str_contains($html, 'readonly'),
-    'a guest with the setting on gets the checkout' => str_contains($guestOn, 'data-checkout') && !str_contains($guestOn, 'co-gate'),
-    'it posts to core\'s guest checkout' => isset($guestForm[0]) && str_contains($guestForm[0], 'data-guest-url="/index.php?page=billing&amp;action=guest_checkout"'),
-    'the e-mail is typed, with its help line' => isset($guestEmail[0]) && !str_contains($guestEmail[0], 'readonly') && str_contains($guestOn, 'No account needed.'),
-    'there is a sign-in line' => str_contains($guestOn, 'co-signin'),
+    'a signed-in buyer\'s page is not a guest page' => !str_contains($form[0], 'data-guest') && !str_contains($html, 'data-guest-checkout') && str_contains($html, 'readonly'),
+    'a guest with the setting on gets the checkout' => str_contains($guestOn, 'data-checkout') && !str_contains($guestOn, 'co-gate') && str_contains($guestForm[0] ?? '', ' data-guest '),
+    'core\'s sign-in line sits above the steps' => ($a = strpos($guestOn, 'data-part="signin"')) !== false && $a < strpos($guestOn, 'data-step="contact"'),
+    'core\'s e-mail field is in the Contact step' => ($b = strpos($guestOn, 'data-part="email"')) !== false && $b > strpos($guestOn, 'data-step="contact"') && $b < strpos($guestOn, 'data-step="address"') && isset($guestEmail[0]) && !str_contains($guestEmail[0], 'readonly'),
     'no saved addresses, no Save box' => !str_contains($guestOn, 'data-address-picker') && !str_contains($guestOn, 'save_address'),
-    'the captcha block sits above Place order' => ($c = strpos($guestOn, 'data-captcha')) !== false && $c < strpos($guestOn, 'data-place'),
-    'the free-order notice is there, hidden' => preg_match('#<div class="co-free" data-free-account hidden>.*Free orders need an account#s', $guestOn) === 1,
-    'no captcha provider, no captcha block' => !str_contains($guestNoCaptcha, 'data-captcha'),
+    'core\'s notice and security check sit above Place order' => ($c = strpos($guestOn, 'data-part="notice"')) !== false && $c < strpos($guestOn, 'data-place'),
+    'the theme prints no guest rules of its own' => !str_contains($guestOn, 'data-guest-url') && !str_contains($guestOn, 'data-free-account') && !str_contains($guestOn, 'osc-guest-checkout-captcha'),
     'a guest with the setting off gets the sign-in gate' => str_contains($guestOff, 'co-gate') && !str_contains($guestOff, 'data-checkout'),
 ];
 $failed = 0;

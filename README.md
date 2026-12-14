@@ -6,7 +6,7 @@ A shop theme for Shopclass. It is phone-first, with search, deals, filters and a
 
 ## Requirements
 
-- Shopclass 7.1.0 or later, in shop mode
+- Shopclass 7.2.0 or later, in shop mode
 - PHP 8.2 or later
 - No required plugins. These are recommended: `shipping`, `tax`, `promotions`, `shop-emails`, `analytics`, `digital-goods`.
 

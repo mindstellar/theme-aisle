@@ -2,9 +2,14 @@
 
 ## 1.5.0
 
+### Changed
+
+- Requires Shopclass 7.2.
+- Account pages use core's grouped account menu; the theme's tab list and sideways scroller are gone. Wishlist is an entry in it.
+
 ### New
 
-- Guest checkout and a guest order page, on Shopclass 7.2 and later.
+- Guest checkout, with core's order page for a guest's order link, on Shopclass 7.2 and later.
 - Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
 
 ## 1.4.5
