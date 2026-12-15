@@ -147,6 +147,7 @@ $aisle_cat = is_array($aisle_listing['category'] ?? null) ? $aisle_listing['cate
             <a href="mailto:?subject=<?php echo osc_esc_html($aisle_share_t); ?>&amp;body=<?php echo osc_esc_html($aisle_share_u); ?>"><?php _e('E-mail', 'aisle'); ?></a>
         </div>
     </div>
+    <?php osc_current_web_theme_path('common/product/report.php'); ?>
     <?php osc_current_web_theme_path('common/product/details.php'); ?>
 </div>
 <?php if ($aisle_row !== null) { ?>

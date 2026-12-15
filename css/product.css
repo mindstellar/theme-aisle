@@ -129,3 +129,8 @@ details.acc > div { padding-bottom: 16px; color: var(--muted); font-size: 14px; 
 .deliver .row { min-width: 0; overflow-wrap: anywhere; }
 .deliver .row span { color: var(--muted); display: block; font-size: 13px; }
 .deliver-err { margin: 0; color: var(--danger); font-size: 13px; font-weight: 500; }
+.report { margin-top: 10px; }
+.report > summary { display: inline-flex; list-style: none; cursor: pointer; padding: 9px 18px; font-size: 14px; }
+.report > summary::-webkit-details-marker { display: none; }
+.report-form { display: grid; gap: 10px; max-width: 320px; margin-top: 10px; padding: 14px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-m); }
+.report-form select { padding: 9px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: inherit; }

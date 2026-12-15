@@ -112,7 +112,7 @@ msgstr ""
 #: cart/module.php:91
 #: common/card.php:168
 #: common/product/buy.php:119
-#: common/product/buy.php:155
+#: common/product/buy.php:156
 msgid "Add to cart"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgstr ""
 msgid "Added"
 msgstr ""
 
-#: cart/checkout.php:150
+#: cart/checkout.php:148
 msgid "Address"
 msgstr ""
 
@@ -149,11 +149,11 @@ msgstr ""
 msgid "Announcement bar"
 msgstr ""
 
-#: cart/checkout.php:155
+#: cart/checkout.php:153
 msgid "Apartment, suite, etc."
 msgstr ""
 
-#: cart/checkout.php:222
+#: cart/checkout.php:220
 msgid "Apply"
 msgstr ""
 
@@ -282,7 +282,7 @@ msgstr ""
 msgid "Checkout"
 msgstr ""
 
-#: cart/checkout.php:240
+#: cart/checkout.php:236
 msgid "Checkout needs JavaScript. Please turn it on to place your order."
 msgstr ""
 
@@ -298,7 +298,7 @@ msgstr ""
 msgid "Choose options"
 msgstr ""
 
-#: cart/checkout.php:165
+#: cart/checkout.php:163
 msgid "City"
 msgstr ""
 
@@ -333,7 +333,7 @@ msgstr ""
 msgid "Colour scheme"
 msgstr ""
 
-#: cart/checkout.php:122
+#: cart/checkout.php:120
 msgid "Contact"
 msgstr ""
 
@@ -362,12 +362,12 @@ msgstr ""
 msgid "Could not update your wishlist"
 msgstr ""
 
-#: cart/checkout.php:179
+#: cart/checkout.php:177
 msgid "Country"
 msgstr ""
 
-#: cart/checkout.php:220
-#: cart/checkout.php:221
+#: cart/checkout.php:218
+#: cart/checkout.php:219
 msgid "Coupon code"
 msgstr ""
 
@@ -400,13 +400,13 @@ msgstr ""
 msgid "Delivered %s"
 msgstr ""
 
-#: cart/checkout.php:195
+#: cart/checkout.php:193
 #: cart/checkout.php:96
 #: sections.php:215
 msgid "Delivery"
 msgstr ""
 
-#: cart/checkout.php:135
+#: cart/checkout.php:133
 msgid "Delivery address"
 msgstr ""
 
@@ -430,11 +430,15 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
+#: common/product/report.php:20
+msgid "Duplicated listing"
+msgstr ""
+
 #: common/product/buy.php:147
 msgid "E-mail"
 msgstr ""
 
-#: cart/checkout.php:127
+#: cart/checkout.php:125
 msgid "Email"
 msgstr ""
 
@@ -458,6 +462,10 @@ msgstr ""
 msgid ""
 "Everyday things for your home, kitchen and wardrobe, packed with care and "
 "sent to your door."
+msgstr ""
+
+#: common/product/report.php:21
+msgid "Expired"
 msgstr ""
 
 #: sections.php:356
@@ -524,7 +532,7 @@ msgstr ""
 msgid "From %s"
 msgstr ""
 
-#: cart/checkout.php:140
+#: cart/checkout.php:138
 msgid "Full name"
 msgstr ""
 
@@ -712,7 +720,7 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: cart/checkout.php:200
+#: cart/checkout.php:198
 msgid "More details"
 msgstr ""
 
@@ -774,6 +782,10 @@ msgstr ""
 
 #: functions.php:725
 msgid "Ocean"
+msgstr ""
+
+#: common/product/report.php:22
+msgid "Offensive content"
 msgstr ""
 
 #: cart/module.php:105
@@ -848,7 +860,7 @@ msgstr ""
 msgid "Order not found"
 msgstr ""
 
-#: cart/checkout.php:214
+#: cart/checkout.php:212
 msgid "Order summary"
 msgstr ""
 
@@ -907,7 +919,7 @@ msgstr ""
 msgid "Pay on delivery"
 msgstr ""
 
-#: cart/checkout.php:205
+#: cart/checkout.php:203
 msgid "Payment"
 msgstr ""
 
@@ -915,7 +927,7 @@ msgstr ""
 msgid "Payment failed"
 msgstr ""
 
-#: cart/checkout.php:144
+#: cart/checkout.php:142
 msgid "Phone"
 msgstr ""
 
@@ -929,7 +941,7 @@ msgstr ""
 msgid "Photo %d"
 msgstr ""
 
-#: cart/checkout.php:237
+#: cart/checkout.php:233
 #: cart/checkout.php:82
 msgid "Place order"
 msgstr ""
@@ -946,7 +958,7 @@ msgstr ""
 msgid "Plum"
 msgstr ""
 
-#: cart/checkout.php:160
+#: cart/checkout.php:158
 #: common/product/deliver.php:52
 msgid "Postcode"
 msgstr ""
@@ -1059,7 +1071,7 @@ msgstr ""
 msgid "Refunded"
 msgstr ""
 
-#: cart/checkout.php:228
+#: cart/checkout.php:226
 #: cart/module.php:98
 #: common/chips.php:60
 msgid "Remove"
@@ -1067,6 +1079,14 @@ msgstr ""
 
 #: common/header.php:22
 msgid "Removed from your wishlist"
+msgstr ""
+
+#: common/product/report.php:26
+msgid "Report"
+msgstr ""
+
+#: common/product/report.php:31
+msgid "Report this listing"
 msgstr ""
 
 #: search.php:68
@@ -1279,6 +1299,10 @@ msgstr ""
 msgid "Sort"
 msgstr ""
 
+#: common/product/report.php:18
+msgid "Spam or misleading listing"
+msgstr ""
+
 #: common/product/details.php:52
 msgid "Specifications"
 msgstr ""
@@ -1291,8 +1315,12 @@ msgstr ""
 msgid "Start shopping"
 msgstr ""
 
-#: cart/checkout.php:170
+#: cart/checkout.php:168
 msgid "State"
+msgstr ""
+
+#: common/product/report.php:40
+msgid "Submit report"
 msgstr ""
 
 #: cart/checkout.php:95
@@ -1457,7 +1485,7 @@ msgstr ""
 msgid "Up to four short promises with an icon, such as free delivery."
 msgstr ""
 
-#: cart/checkout.php:119
+#: cart/checkout.php:117
 msgid "View order summary"
 msgstr ""
 
@@ -1535,6 +1563,10 @@ msgstr ""
 msgid "Write your review first"
 msgstr ""
 
+#: common/product/report.php:19
+msgid "Wrong category"
+msgstr ""
+
 #: common/chips.php:54
 msgid "Yes"
 msgstr ""
@@ -1584,7 +1616,7 @@ msgstr ""
 msgid "Your cart is empty."
 msgstr ""
 
-#: cart/checkout.php:215
+#: cart/checkout.php:213
 #: cart/order.php:24
 #: cart/order.php:45
 msgid "Your order"
@@ -1594,7 +1626,7 @@ msgstr ""
 msgid "Your orders"
 msgstr ""
 
-#: cart/checkout.php:239
+#: cart/checkout.php:235
 msgid "Your payment details never touch our server."
 msgstr ""
 
