@@ -50,7 +50,7 @@ if (!function_exists('aisle_variant_state')) {
             if (isset($photos[$pid])) {
                 $photo = ['id' => $pid] + $photos[$pid];
             } elseif (is_array($v['photo'] ?? null) && !empty($v['photo']['normal'])) {
-                $photo = ['id' => $pid, 'view' => null, 'normal' => (string) $v['photo']['normal'], 'thumb' => (string) ($v['photo']['thumbnail'] ?? '')];
+                $photo = ['id' => $pid, 'view' => null, 'normal' => (string) $v['photo']['normal'], 'thumb' => (string) ($v['photo']['thumbnail'] ?? ''), 'srcset' => (string) (osc_resource_image_data(['photo' => $v['photo'], 'src' => 'normal'])['srcset'] ?? '')];
             }
             $rows[] = [
                 'id'       => (int) ($v['id'] ?? 0),

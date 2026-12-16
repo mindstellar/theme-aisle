@@ -9,8 +9,8 @@
  */
 
 /**
- * aisle_card(): a card with a preview and a thumbnail offers both in srcset, and its sizes ends
- * with the phone width, so a phone loads the thumbnail. A card with several variants shows Choose options.
+ * aisle_card(): a card prints its photo through core's osc_resource_image() with the photo's own sizes
+ * and a sizes hint that ends with the phone width. A card with several variants shows Choose options.
  * Usage:  php tests/card.php
  */
 
@@ -47,6 +47,14 @@ function aisle_api(string $path, array $query = []): ?array
 
     return ['data' => $data];
 }
+$GLOBALS['image_args'] = [];
+function osc_resource_image(array $args = []): string
+{
+    $GLOBALS['image_args'][] = $args;
+    $set = array_map(static fn (array $s): string => $s['url'] . ' ' . $s['width'] . 'w', $args['photo']['sizes'] ?? []);
+
+    return '<img src="x" srcset="' . implode(', ', $set) . '" sizes="' . $args['sizes'] . '" loading="' . ($args['loading'] ?? 'lazy') . '">';
+}
 class View
 {
     public static function getInstance(): self
@@ -64,14 +72,20 @@ require_once AISLE_DIR . '/common/card.php';
 $html = aisle_card([
     'title'  => 'Mug',
     'url'    => '/mug',
-    'photos' => [['preview' => '/p/mug_preview.jpg', 'thumbnail' => '/p/mug_thumbnail.jpg']],
+    'photos' => [['preview' => '/p/mug_preview.jpg', 'thumbnail' => '/p/mug_thumbnail.jpg', 'sizes' => [
+        ['name' => 'thumbnail', 'url' => '/p/mug_thumbnail.jpg', 'width' => 480, 'height' => 600],
+        ['name' => 'preview', 'url' => '/p/mug_preview.jpg', 'width' => 960, 'height' => 1200],
+    ]]],
 ]);
+$args = $GLOBALS['image_args'][0] ?? [];
 preg_match('/ srcset="([^"]*)" sizes="([^"]*)"/', $html, $m);
 $srcset = $m[1] ?? '';
 $sizes  = array_map('trim', explode(',', $m[2] ?? ''));
 
 $checks = [
-    'srcset offers the thumbnail at 240w and the preview at 800w' => $srcset === '/p/mug_thumbnail.jpg 240w, /p/mug_preview.jpg 800w',
+    'srcset lists the real widths of the photo'                  => $srcset === '/p/mug_thumbnail.jpg 480w, /p/mug_preview.jpg 960w',
+    'the helper gets the API photo and an empty alt'             => ($args['photo']['sizes'][1]['width'] ?? 0) === 960 && ($args['alt'] ?? null) === '',
+    'a lazy card loads lazily'                                   => ($args['loading'] ?? '') === 'lazy',
     'sizes ends with the phone branch, two columns with gutters' => end($sizes) === 'calc(50vw - 22px)',
     'the wider branches come first'                               => str_starts_with($m[2], 'auto, (min-width: 981px)'),
 ];

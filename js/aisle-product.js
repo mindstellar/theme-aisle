@@ -16,12 +16,19 @@
     var count = Math.max(views.length, dots.length);
     var cur = 0;
     var sources = [];
-    views.forEach(function (b) { sources[+b.dataset.view] = b.dataset.src; });
+    var sets = [];
+    views.forEach(function (b) { sources[+b.dataset.view] = b.dataset.src; sets[+b.dataset.view] = b.dataset.srcset; });
+
+    /* With srcset set, changing src alone shows nothing new, so both change together. */
+    function setSource(el, src, set) {
+      if (set) el.srcset = set; else el.removeAttribute('srcset');
+      el.src = src;
+    }
 
     function show(i) {
       if (!img || !count) return;
       cur = (i + count) % count;
-      if (sources[cur]) img.src = sources[cur];
+      if (sources[cur]) setSource(img, sources[cur], sets[cur]);
       root.querySelectorAll('[data-view]').forEach(function (b) {
         b.setAttribute('aria-current', String(+b.dataset.view === cur));
       });
@@ -201,7 +208,10 @@
       var thumb = p.view !== null && p.view !== undefined ? document.querySelector('.gallery [data-view="' + p.view + '"]') : null;
       if (thumb) { thumb.click(); return; }
       var img = document.querySelector('.gallery [data-main] img');
-      if (img && p.normal) img.src = p.normal;
+      if (img && p.normal) {
+        if (p.srcset) img.srcset = p.srcset; else img.removeAttribute('srcset');
+        img.src = p.normal;
+      }
     }
 
     /* Add to cart, Buy now and the phone bar follow the picked variant. */

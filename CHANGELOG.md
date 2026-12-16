@@ -4,7 +4,8 @@
 
 ### Changed
 
-- Requires Shopclass 7.2.
+- Requires Shopclass 7.3.
+- Photos on cards and the product page use every size core keeps, and Aisle suggests 4:5 photo sizes.
 - Account pages use core's grouped account menu; the theme's tab list and sideways scroller are gone. Wishlist is an entry in it.
 
 ### New
