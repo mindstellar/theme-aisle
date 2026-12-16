@@ -40,7 +40,7 @@ define('OC_ADMIN', true);
 if (!defined('OSC_CACHE_TTL')) {
     define('OSC_CACHE_TTL', 60);
 }
-foreach (['osc_base_url' => 'return "http://localhost/";', 'osc_plugins_path' => 'return ABS_PATH . "oc-content/plugins/";', 'osc_base_path' => 'return ABS_PATH;', 'osc_current_web_theme' => 'return "aisle";', 'osc_logged_admin_id' => 'return 0;', 'osc_is_admin_user_logged_in' => 'return false;'] as $fn => $body) {
+foreach (['osc_home_url' => 'return "http://localhost/es/";', 'osc_base_url' => 'return "http://localhost/";', 'osc_plugins_path' => 'return ABS_PATH . "oc-content/plugins/";', 'osc_base_path' => 'return ABS_PATH;', 'osc_current_web_theme' => 'return "aisle";', 'osc_logged_admin_id' => 'return 0;', 'osc_is_admin_user_logged_in' => 'return false;'] as $fn => $body) {
     if (!function_exists($fn)) {
         eval('function ' . $fn . '(...$args) { ' . $body . ' }');
     }
@@ -109,6 +109,9 @@ $stored = static function (string $key) use ($admin): ?string {
     return $row === null ? null : (string) $row[0];
 };
 $as = static function (string $locale, callable $read) {
+    if (class_exists(\mindstellar\language\RequestLocale::class)) {
+        return \mindstellar\language\RequestLocale::run($locale, $read);
+    }
     $_COOKIE['oc_userLocale'] = $locale;
     $value = $read();
     unset($_COOKIE['oc_userLocale']);
@@ -178,6 +181,7 @@ osc_reset_preferences();
 // This test runs as an admin request, where the screen's language is the admin's.
 Session::getInstance()->_setEphemeral('adminLocale', 'hi_IN');
 check('the logo shows the site name in the screen\'s language', str_contains(aisle_logo(), 'Nukkad Dukaan'));
+check('the logo links to the current language', str_contains(aisle_logo(), 'href="http://localhost/es/"'));
 Session::getInstance()->_dropEphemeral('adminLocale');
 
 harness_section('the customiser');

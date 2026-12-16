@@ -44,7 +44,7 @@ $aisle_extras = aisle_order_extras($aisle_orders);
             <?php if ($aisle_orders === [] && $aisle_body !== null && aisle_api_failed()) {
                 echo aisle_api_error();
             } elseif ($aisle_orders === []) { ?>
-                <p class="acct-empty"><?php _e('You have no orders yet.', 'aisle'); ?> <a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Keep browsing', 'aisle'); ?></a></p>
+                <p class="acct-empty"><?php _e('You have no orders yet.', 'aisle'); ?> <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Keep browsing', 'aisle'); ?></a></p>
             <?php } else { ?>
                 <p><a class="btn btn-ghost" href="<?php echo osc_esc_html((string) osc_billing_orders_url()); ?>"><?php _e('See all your orders', 'aisle'); ?></a></p>
             <?php } ?>

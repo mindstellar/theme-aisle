@@ -20,7 +20,7 @@ osc_current_web_theme_path('common/header.php');
     <section class="error-page">
         <h1><?php _e('Something went wrong', 'aisle'); ?></h1>
         <p><?php echo osc_esc_html($aisle_error); ?></p>
-        <a class="btn btn-primary" href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
+        <a class="btn btn-primary" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
     </section>
 </div>
 <?php osc_current_web_theme_path('common/footer.php'); ?>

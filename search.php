@@ -98,7 +98,7 @@ $aisle_sorts = [
 ?>
 <div class="wrap">
     <nav class="crumbs" aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'aisle')); ?>">
-        <a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Home', 'aisle'); ?></a>
+        <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'aisle'); ?></a>
         <?php foreach ($aisle_trail as $aisle_t) { ?>
             <span>/</span><a href="<?php echo osc_esc_html(osc_search_url(['sCategory' => (string) $aisle_t['slug']])); ?>"><?php echo osc_esc_html((string) $aisle_t['name']); ?></a>
         <?php } ?>
@@ -141,9 +141,9 @@ $aisle_sorts = [
                     <?php if ($aisle_nfilters > 0) { ?>
                         <a href="<?php echo osc_esc_html($aisle_clear_url); ?>"><?php _e('Clear the filters', 'aisle'); ?></a>
                     <?php } elseif ($aisle_cat !== null) { ?>
-                        <a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
+                        <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
                     <?php } else { ?>
-                        <a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
+                        <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
                     <?php } ?>
                 </p>
             <?php } else { ?>

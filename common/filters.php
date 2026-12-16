@@ -21,6 +21,7 @@ $aisle_parts  = explode('?', $aisle_base, 2);
 $aisle_hidden = [];
 if (isset($aisle_parts[1])) {
     parse_str($aisle_parts[1], $aisle_hidden);
+    unset($aisle_hidden['lang']);
 }
 if ($aisle_state['q'] !== '') {
     $aisle_hidden['sPattern'] = $aisle_state['q'];
@@ -31,6 +32,7 @@ if ($aisle_state['sort'] !== '') {
 }
 ?>
 <form class="filters-form" id="aisle-filters" method="get" action="<?php echo osc_esc_html($aisle_parts[0]); ?>" data-filters>
+    <?php echo osc_language_field(); ?>
     <?php foreach ($aisle_hidden as $aisle_k => $aisle_v) { ?>
         <input type="hidden" name="<?php echo osc_esc_html((string) $aisle_k); ?>" value="<?php echo osc_esc_html((string) $aisle_v); ?>">
     <?php } ?>

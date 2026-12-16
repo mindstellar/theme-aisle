@@ -571,7 +571,7 @@ function aisle_image_url(string $key, string $variant = 'preview'): string
 function aisle_logo(): string
 {
     $site = (string) osc_page_title();
-    $home = osc_esc_html(osc_base_url());
+    $home = osc_esc_html(osc_home_url());
     $img  = aisle_image_url('logo');
     if ($img === '') {
         $initial = $site !== '' ? mb_strtoupper(mb_substr($site, 0, 1, 'UTF-8'), 'UTF-8') : 'A';

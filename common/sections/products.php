@@ -16,13 +16,12 @@ declare(strict_types=1);
 $aisle_source = (string) ($config['source'] ?? 'on_sale');
 $aisle_limit  = aisle_clamp($config['count'] ?? 8, 4, 12, 8);
 $aisle_rail   = ($config['layout'] ?? 'grid') === 'rail';
-$aisle_search = osc_base_url(true) . '?page=search';
 
 if ($aisle_source === 'newest') {
     $aisle_query = ['sort' => 'created', 'order' => 'desc', 'limit' => $aisle_limit, 'include' => 'rating'];
     $aisle_title = __('New in', 'aisle');
     $aisle_label = __('See all', 'aisle');
-    $aisle_url   = $aisle_search . '&sOrder=dt_pub_date&iOrderType=desc';
+    $aisle_url   = osc_search_url(['sOrder' => 'dt_pub_date', 'iOrderType' => 'desc']);
 } elseif ($aisle_source === 'category') {
     $aisle_slug = (string) ($config['category'] ?? '');
     if ($aisle_slug === '') {
@@ -41,7 +40,7 @@ if ($aisle_source === 'newest') {
     $aisle_query = ['on_sale' => 'true', 'limit' => $aisle_limit, 'include' => 'rating'];
     $aisle_title = __('Deals this week', 'aisle');
     $aisle_label = __('See all deals', 'aisle');
-    $aisle_url   = $aisle_search . '&sale=1';
+    $aisle_url   = osc_search_url(['sale' => 1]);
 }
 
 $aisle_listings = aisle_section_listings($aisle_query);

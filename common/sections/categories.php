@@ -28,7 +28,7 @@ $aisle_heading         = trim((string) ($config['title'] ?? '')) ?: $aisle_headi
 ?>
 <section class="sec"<?php echo aisle_sec_attrs($row, __('Category row', 'aisle')); ?>>
     <div class="wrap">
-        <div class="sec-head"><h2<?php echo aisle_field_attr('title', $aisle_heading_default); ?>><?php echo osc_esc_html($aisle_heading); ?></h2><a href="<?php echo osc_esc_html(osc_base_url(true) . '?page=search'); ?>"><?php _e('All products', 'aisle'); ?></a></div>
+        <div class="sec-head"><h2<?php echo aisle_field_attr('title', $aisle_heading_default); ?>><?php echo osc_esc_html($aisle_heading); ?></h2><a href="<?php echo osc_esc_html(osc_search_url()); ?>"><?php _e('All products', 'aisle'); ?></a></div>
         <div class="cats">
             <?php foreach (array_slice($aisle_cats, 0, aisle_clamp($config['count'] ?? 7, 3, 12, 7)) as $aisle_cat) {
                 $name  = (string) ($aisle_cat['name'] ?? '');

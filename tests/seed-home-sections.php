@@ -10,7 +10,7 @@
 
 /**
  * aisle_seed_home_sections(): the update that turns the old fixed home page into five rows at
- * the "home" widget location, copying what the old page showed: hero text, photo, buttons and promises. Run twice it adds
+ * the "home" widget location, copying what the old page showed: hero text, photo and promises. Run twice it adds
  * nothing, and it never writes when the location already holds a row.
  *
  * DB-backed, on a scratch database through the core's test helpers.
@@ -25,7 +25,15 @@ $admin = scratchdb_session('aisle_seed_home');
 if (!defined('OSC_CACHE_TTL')) {
     define('OSC_CACHE_TTL', 60);
 }
-foreach (['osc_base_url' => 'return $GLOBALS["aisle_test_base"] ?? "http://localhost/";', 'osc_plugins_path' => 'return ABS_PATH . "oc-content/plugins/";', 'osc_base_path' => 'return ABS_PATH;', 'osc_current_web_theme_url' => 'return "http://localhost/theme/" . ($args[0] ?? "");'] as $fn => $body) {
+function aisle_is_preview(): bool
+{
+    return false;
+}
+function osc_search_url(array $params = []): string
+{
+    return osc_base_url() . 'es/search' . ($params ? '?' . http_build_query($params) : '');
+}
+foreach (['osc_esc_html' => 'return htmlspecialchars($args[0], ENT_QUOTES);', 'osc_base_url' => 'return $GLOBALS["aisle_test_base"] ?? "http://localhost/";', 'osc_plugins_path' => 'return ABS_PATH . "oc-content/plugins/";', 'osc_base_path' => 'return ABS_PATH;', 'osc_current_web_theme_url' => 'return "http://localhost/theme/" . ($args[0] ?? "");'] as $fn => $body) {
     if (!function_exists($fn)) {
         eval('function ' . $fn . '(...$args) { ' . $body . ' }');
     }
@@ -73,9 +81,9 @@ pin('five rows in the old order', [
     ['aisle.promise', 'Promise'], ['aisle.products', 'New in'],
 ], array_map(static fn ($r) => [$r['s_type'], $r['s_description']], $home));
 pin('i_order is the position', ['0', '1', '2', '3', '4'], array_column($home, 'i_order'));
-pin('the hero copies what the old page showed: title, text, photo, buttons and the first three promises as perks', [
+pin('the hero copies what the old page showed: title, text, photo and the first three promises as perks', [
     'title' => 'Good things, *easy to find.*', 'text' => 'Fresh stock every week.', 'image' => '/theme/img/hero.jpg',
-    'cta_label' => 'Shop now', 'cta_url' => '/?page=search', 'cta2_label' => '', 'cta2_url' => '',
+    'cta_label' => '', 'cta_url' => '', 'cta2_label' => '', 'cta2_url' => '',
     'tag' => 'first_deal', 'tag_listing' => 0,
     'perk_1' => 'Free delivery', 'perk_2' => 'Easy returns', 'perk_3' => 'Cash on delivery',
 ], $home[0]['s_config']);
@@ -115,8 +123,13 @@ if (!defined('AISLE_CARD_FIELDS')) {
 eval('function aisle_api(string $path, array $query = []): ?array { return ["data" => [["id" => 1, "title" => "On sale"]]]; }');
 aisle_seed_home_sections();
 $hero = $rows()[0]['s_config'] ?? [];
-pin('the hero buttons point at the deals and new in, as /sub/ paths', [
-    'Shop the deals', '/sub/?page=search&sale=1', 'New in', '/sub/?page=search&sOrder=dt_pub_date&iOrderType=desc',
-], [$hero['cta_label'] ?? null, $hero['cta_url'] ?? null, $hero['cta2_label'] ?? null, $hero['cta2_url'] ?? null]);
+pin('the update saves no fixed button links', ['', ''], [$hero['cta_url'], $hero['cta2_url']]);
+$config = ['tag' => 'none', 'perk_1' => '', 'perk_2' => '', 'perk_3' => ''] + $hero;
+$row = [];
+ob_start();
+require dirname(__DIR__) . '/common/sections/hero.php';
+$html = ob_get_clean();
+check('the deals button uses the visitor language', str_contains($html, 'href="http://localhost/sub/es/search?sale=1"'));
+check('new in keeps the language and sort order', str_contains($html, 'href="http://localhost/sub/es/search?sOrder=dt_pub_date&amp;iOrderType=desc"'));
 
 exit(harness_result());

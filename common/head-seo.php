@@ -133,7 +133,7 @@ if ($aisle_for === 'home') {
         'url'             => osc_base_url(),
         'potentialAction' => [
             '@type'       => 'SearchAction',
-            'target'      => ['@type' => 'EntryPoint', 'urlTemplate' => osc_base_url(true) . '?page=search&sPattern={search_term_string}'],
+            'target'      => ['@type' => 'EntryPoint', 'urlTemplate' => str_replace('SEARCHTERM', '{search_term_string}', osc_search_url(['sPattern' => 'SEARCHTERM']))],
             'query-input' => 'required name=search_term_string',
         ],
     ]);

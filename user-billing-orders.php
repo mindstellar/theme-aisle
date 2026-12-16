@@ -57,7 +57,7 @@ foreach ($aisle_orders as $aisle_order) {
             <?php if ($aisle_orders === [] && aisle_api_failed()) {
                 echo aisle_api_error();
             } elseif ($aisle_orders === []) { ?>
-                <p class="acct-empty"><?php _e('You have no orders yet.', 'aisle'); ?> <a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Keep browsing', 'aisle'); ?></a></p>
+                <p class="acct-empty"><?php _e('You have no orders yet.', 'aisle'); ?> <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Keep browsing', 'aisle'); ?></a></p>
             <?php } ?>
             <?php if ($aisle_next !== '') { ?>
                 <p><a class="btn btn-ghost" href="<?php echo osc_esc_html($aisle_next); ?>"><?php _e('Older orders', 'aisle'); ?></a></p>

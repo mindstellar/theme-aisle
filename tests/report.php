@@ -29,6 +29,10 @@ function __(string $text, string $domain = ''): string
 {
     return $text;
 }
+function osc_language_field(): string
+{
+    return '<input type="hidden" name="lang" value="es">';
+}
 function osc_base_url($with_index = false): string
 {
     return 'https://example.test/index.php';
@@ -74,6 +78,7 @@ $other   = aisle_report(9);
 $seller  = aisle_report(7);
 
 $checks = [
+    'the report keeps its language'    => substr_count($visitor, 'name="lang" value="es"') === 1,
     'a visitor gets the form'          => str_contains($visitor, 'name="action" value="mark"'),
     'it names the item page'           => str_contains($visitor, 'name="page" value="item"'),
     'it carries the listing id'        => str_contains($visitor, 'name="id" value="42"'),

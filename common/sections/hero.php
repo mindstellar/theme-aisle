@@ -31,7 +31,7 @@ if ($aisle_image === '') {
 }
 $aisle_bundled = strpos($aisle_image, osc_current_web_theme_url('img/hero.jpg')) === 0;
 
-$aisle_shop_url = osc_base_url(true) . '?page=search';
+$aisle_shop_url = osc_search_url();
 $aisle_btn1     = trim((string) ($config['cta_label'] ?? ''));
 $aisle_btn1_url = aisle_safe_url((string) ($config['cta_url'] ?? ''));
 $aisle_btn2     = trim((string) ($config['cta2_label'] ?? ''));
@@ -39,12 +39,12 @@ $aisle_btn2_url = aisle_safe_url((string) ($config['cta2_url'] ?? ''));
 if ($aisle_btn1 === '') {
     $aisle_btn1 = $aisle_deals !== [] ? __('Shop the deals', 'aisle') : __('Shop now', 'aisle');
     if ($aisle_btn1_url === '') {
-        $aisle_btn1_url = $aisle_deals !== [] ? $aisle_shop_url . '&sale=1' : $aisle_shop_url;
+        $aisle_btn1_url = $aisle_deals !== [] ? osc_search_url(['sale' => 1]) : $aisle_shop_url;
     }
     if ($aisle_btn2 === '' && $aisle_deals !== []) {
         $aisle_btn2 = __('New in', 'aisle');
         if ($aisle_btn2_url === '') {
-            $aisle_btn2_url = $aisle_shop_url . '&sOrder=dt_pub_date&iOrderType=desc';
+            $aisle_btn2_url = osc_search_url(['sOrder' => 'dt_pub_date', 'iOrderType' => 'desc']);
         }
     }
 }
