@@ -42,6 +42,7 @@ $aisle_wish_i18n = [
             <button class="iconbtn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="aisle-menu" aria-label="<?php echo osc_esc_html(__('Menu', 'aisle')); ?>"><?php echo aisle_icon('menu'); ?></button>
             <?php echo aisle_logo(); ?>
             <form class="search nocsrf" role="search" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="get" data-search>
+                <?php echo osc_language_field(); ?>
                 <input type="hidden" name="page" value="search">
                 <?php echo aisle_icon('search'); ?>
                 <label class="sr" for="aisle-q"><?php _e('Search products', 'aisle'); ?></label>

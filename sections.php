@@ -480,19 +480,12 @@ function aisle_seed_home_sections(): void
     if ($title === '') {
         $title = __('Good things, *easy to find.*', 'aisle');
     }
-    $shop    = osc_base_url(true) . '?page=search';
-    $hasSale = function_exists('aisle_api') && aisle_section_deals(1) !== [];
-    $buttons = $hasSale
-        ? [__('Shop the deals', 'aisle'), $shop . '&sale=1', __('New in', 'aisle'), $shop . '&sOrder=dt_pub_date&iOrderType=desc']
-        : [__('Shop now', 'aisle'), $shop, '', ''];
-    foreach ([1, 3] as $at) {
-        $buttons[$at] = aisle_site_path($buttons[$at]);
-    }
 
     $rows = [
         ['aisle.hero', 'Hero', [
             'title' => $title, 'text' => $old('hero_text'), 'image' => $image,
-            'cta_label' => $buttons[0], 'cta_url' => $buttons[1], 'cta2_label' => $buttons[2], 'cta2_url' => $buttons[3],
+            // Let the hero build its default buttons in the visitor's language.
+            'cta_label' => '', 'cta_url' => '', 'cta2_label' => '', 'cta2_url' => '',
             'tag' => 'first_deal', 'tag_listing' => 0,
             'perk_1' => $promise['1_title'], 'perk_2' => $promise['2_title'], 'perk_3' => $promise['3_title'],
         ]],

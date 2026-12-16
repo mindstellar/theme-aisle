@@ -123,6 +123,7 @@ if (!function_exists('aisle_review_item')) {
                         <details><summary><?php _e('Write a review', 'aisle'); ?></summary>
                     <?php } ?>
                     <form data-review-form novalidate>
+                        <?php echo osc_language_field(); ?>
                         <?php if (!$aisle_empty) { ?><h3><?php _e('Write a review', 'aisle'); ?></h3><?php } ?>
                         <?php if ($aisle_stars) { ?>
                         <fieldset class="rate">

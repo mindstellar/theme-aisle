@@ -25,6 +25,7 @@ $aisle_reasons = [
 <details class="report">
     <summary class="btn btn-ghost"><span><?php _e('Report', 'aisle'); ?></span></summary>
     <form class="report-form" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" method="post" id="mask_as_form">
+        <?php echo osc_language_field(); ?>
         <input type="hidden" name="page" value="item">
         <input type="hidden" name="action" value="mark">
         <input type="hidden" name="id" value="<?php echo (int) osc_item_id(); ?>">
