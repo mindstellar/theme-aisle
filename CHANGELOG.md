@@ -4,13 +4,23 @@
 
 ### Changed
 
-- Requires Shopclass 7.2.
-- Account pages use core's grouped account menu; the theme's tab list and sideways scroller are gone. Wishlist is an entry in it.
+- Links and forms keep the visitor's language on Shopclass 7.3 and later.
+- Requires Shopclass 7.2.0.beta2.
+- Account pages use the grouped menu, with Wishlist and Your orders.
+- The account menu opens from the Menu row on phones.
+- Role requests open across the full row.
 
 ### New
 
-- Guest checkout, with core's order page for a guest's order link, on Shopclass 7.2 and later.
-- Ask to return on the order card, with the return's status and window, on Shopclass 7.2 and later.
+- Shoppers can report a product from its page. Sellers cannot report their own products.
+- Guests can check out and reopen their order from its link.
+- Order cards show the return window, return status and when another request is allowed.
+
+### Fixed
+
+- Pay and cancel actions work on the order page.
+- Guest checkout shows the shop's reason for refusing an order.
+- Guest checkout no longer tries to load saved answers from a previous order.
 
 ## 1.4.5
 

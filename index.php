@@ -12,12 +12,12 @@
 Theme Name: Aisle
 Theme URI: https://github.com/mindstellar/theme-aisle
 Description: Aisle, the Shopclass shop theme. A friendly, phone-first store front with search, deals, filters and a clear product page.
-Version: 1.4.5
+Version: 1.5.0
 Author: Mindstellar
 Author URI: https://mindstellar.com
 Widgets: footer
 Theme update URI: aisle
-Requires Shopclass: 7.2.0
+Requires Shopclass: 7.2.0.beta2
 Requires PHP: 8.2
 Modes: shop
 */
