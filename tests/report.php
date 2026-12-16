@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 define('ABS_PATH', '/');
 define('AISLE_DIR', dirname(__DIR__));
+require_once AISLE_DIR . '/inc/url.php';
 function osc_esc_html($text = ''): string
 {
     return htmlspecialchars((string) $text, ENT_QUOTES);

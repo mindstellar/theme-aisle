@@ -32,7 +32,7 @@ if ($aisle_state['sort'] !== '') {
 }
 ?>
 <form class="filters-form" id="aisle-filters" method="get" action="<?php echo osc_esc_html($aisle_parts[0]); ?>" data-filters>
-    <?php echo osc_language_field(); ?>
+    <?php echo aisle_language_field(); ?>
     <?php foreach ($aisle_hidden as $aisle_k => $aisle_v) { ?>
         <input type="hidden" name="<?php echo osc_esc_html((string) $aisle_k); ?>" value="<?php echo osc_esc_html((string) $aisle_v); ?>">
     <?php } ?>

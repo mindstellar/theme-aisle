@@ -80,7 +80,7 @@ osc_current_web_theme_path('common/header.php');
 ?>
 <div class="wrap" data-product="<?php echo osc_esc_html((string) json_encode($aisle_recent, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)); ?>">
     <nav class="crumbs" aria-label="<?php echo osc_esc_html(__('Breadcrumb', 'aisle')); ?>">
-        <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Home', 'aisle'); ?></a>
+        <a href="<?php echo osc_esc_html(aisle_home_url()); ?>"><?php _e('Home', 'aisle'); ?></a>
         <?php foreach ($aisle_trail as $aisle_t) { ?>
             <span>/</span><a href="<?php echo osc_esc_html(osc_search_url(['sCategory' => (string) ($aisle_t['slug'] ?? '')])); ?>"><?php echo osc_esc_html((string) ($aisle_t['name'] ?? '')); ?></a>
         <?php } ?>

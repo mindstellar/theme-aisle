@@ -91,6 +91,7 @@ function aisle_test_load_function(string $file, string $name): void
 $root = dirname(__DIR__);
 define('AISLE_DIR', $root);
 const AISLE_BRANDS = ['raspberry', 'ocean', 'forest', 'marigold', 'plum'];
+require_once $root . '/inc/url.php';
 require_once $root . '/inc/text.php';
 require_once $root . '/sections.php';
 aisle_test_load_function($root . '/functions.php', 'aisle_register_settings');

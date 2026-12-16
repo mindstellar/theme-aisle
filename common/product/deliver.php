@@ -49,7 +49,7 @@ $aisle_dl_i18n = [
 ?>
 <div class="deliver" data-deliver data-variant="<?php echo (int) ($aisle_row['id'] ?? 0); ?>" data-country="<?php echo osc_esc_html($aisle_dl_country); ?>"<?php if ($aisle_dl_pattern !== '') { ?> data-postcode-pattern="<?php echo osc_esc_html($aisle_dl_pattern); ?>"<?php } ?><?php if ($aisle_dl_example !== '') { ?> data-postcode-example="<?php echo osc_esc_html($aisle_dl_example); ?>"<?php } ?> data-i18n="<?php echo osc_esc_html((string) json_encode($aisle_dl_i18n, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE)); ?>">
     <form data-deliver-form novalidate>
-        <?php echo osc_language_field(); ?>
+        <?php echo aisle_language_field(); ?>
         <label class="sr" for="deliver-pin"><?php echo osc_esc_html($aisle_dl_label !== '' ? $aisle_dl_label : __('Postcode', 'aisle')); ?></label>
         <input id="deliver-pin" name="pin" autocomplete="postal-code" maxlength="10" placeholder="<?php echo osc_esc_html($aisle_dl_label !== '' ? $aisle_dl_label : __('Enter postcode', 'aisle')); ?>">
         <button class="btn btn-ghost" type="submit"><?php _e('Check', 'aisle'); ?></button>

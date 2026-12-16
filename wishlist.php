@@ -63,7 +63,7 @@ if ($aisle_in_account) {
         } ?>
     </div>
     <?php echo $aisle_shown === [] ? aisle_api_error() : ''; ?>
-    <p class="wish-empty" data-wishlist-empty<?php echo $aisle_shown !== [] || aisle_api_failed() ? ' hidden' : ''; ?>><?php _e('Nothing saved yet.', 'aisle'); ?> <a href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Keep browsing', 'aisle'); ?></a></p>
+    <p class="wish-empty" data-wishlist-empty<?php echo $aisle_shown !== [] || aisle_api_failed() ? ' hidden' : ''; ?>><?php _e('Nothing saved yet.', 'aisle'); ?> <a href="<?php echo osc_esc_html(aisle_home_url()); ?>"><?php _e('Keep browsing', 'aisle'); ?></a></p>
 </div>
 <?php if ($aisle_in_account) { ?>
     </div>

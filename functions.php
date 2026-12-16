@@ -55,6 +55,7 @@ osc_add_theme_support('guest-checkout');
 // Core pages are styled by css/core-pages.css, so core skips its own sheet.
 osc_add_theme_support('core-styles', false);
 
+require_once AISLE_DIR . '/inc/url.php';
 require_once AISLE_DIR . '/common/card.php';
 require_once AISLE_DIR . '/cart/module.php';
 require_once AISLE_DIR . '/sections.php';
@@ -571,7 +572,7 @@ function aisle_image_url(string $key, string $variant = 'preview'): string
 function aisle_logo(): string
 {
     $site = (string) osc_page_title();
-    $home = osc_esc_html(osc_home_url());
+    $home = osc_esc_html(aisle_home_url());
     $img  = aisle_image_url('logo');
     if ($img === '') {
         $initial = $site !== '' ? mb_strtoupper(mb_substr($site, 0, 1, 'UTF-8'), 'UTF-8') : 'A';

@@ -24,14 +24,14 @@ $aisle_cats = array_slice(aisle_menu('main'), 0, 7);
             <p><?php _e('The shop is slow to answer. Nothing is lost and your cart is safe. Try again in a moment.', 'aisle'); ?></p>
             <div class="actions">
                 <a class="btn btn-primary" href=""><?php _e('Try again', 'aisle'); ?></a>
-                <a class="btn btn-ghost" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
+                <a class="btn btn-ghost" href="<?php echo osc_esc_html(aisle_home_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
             </div>
         <?php } else { ?>
             <span class="code num" aria-hidden="true">404</span>
             <h1><?php _e('This page could not be found.', 'aisle'); ?></h1>
             <p><?php _e('The product may have sold out or moved, or the link may be mistyped. Try a search or pick a category.', 'aisle'); ?></p>
             <div class="actions">
-                <a class="btn btn-primary" href="<?php echo osc_esc_html(osc_home_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
+                <a class="btn btn-primary" href="<?php echo osc_esc_html(aisle_home_url()); ?>"><?php _e('Back to the shop', 'aisle'); ?></a>
                 <a class="btn btn-ghost" href="<?php echo osc_esc_html(osc_contact_url()); ?>"><?php _e('Contact us', 'aisle'); ?></a>
             </div>
         <?php } ?>
