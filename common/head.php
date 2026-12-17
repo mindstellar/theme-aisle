@@ -55,7 +55,7 @@ echo aisle_inline_styles((string) ob_get_clean());
 // Who is signed in, for the wishlist script. The id only; no cookie reads in JS.
 echo '<meta name="aisle-user" content="' . ((int) osc_logged_user_id() > 0 ? (int) osc_logged_user_id() : '') . '">' . PHP_EOL;
 
-// Title, description, canonical and social tags come from head-seo.php; until it exists, core's own.
+// Title, description, canonical and hreflang come from head-seo.php; core prints the share tags and JSON-LD; until it exists, core's own.
 if (file_exists(AISLE_DIR . '/common/head-seo.php')) {
     osc_current_web_theme_path('common/head-seo.php');
 } else {

@@ -17,7 +17,7 @@ Author: Mindstellar
 Author URI: https://mindstellar.com
 Widgets: footer
 Theme update URI: aisle
-Requires Shopclass: 7.2.0.beta2
+Requires Shopclass: 7.3.0
 Requires PHP: 8.2
 Modes: shop
 */

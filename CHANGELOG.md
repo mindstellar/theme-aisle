@@ -5,7 +5,8 @@
 ### Changed
 
 - Links and forms keep the visitor's language on Shopclass 7.3 and later.
-- Requires Shopclass 7.2.0.beta2.
+- Share tags and JSON-LD come from Shopclass 7.3; the theme no longer prints its own.
+- Requires Shopclass 7.3.0.
 - Account pages use the grouped menu, with Wishlist and Your orders.
 - The account menu opens from the Menu row on phones.
 - Role requests open across the full row.
