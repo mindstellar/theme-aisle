@@ -49,7 +49,7 @@ osc_add_theme_support('chrome', [
     'footer'  => 'common/footer.php',
     'account' => true,
 ]);
-osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false]);
+osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false, 'hreflang' => false]);
 // The checkout places core's guest checkout part.
 osc_add_theme_support('guest-checkout');
 // Core pages are styled by css/core-pages.css, so core skips its own sheet.
