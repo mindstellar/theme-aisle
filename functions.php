@@ -50,6 +50,8 @@ osc_add_theme_support('chrome', [
     'account' => true,
 ]);
 osc_add_theme_support('head', ['title' => false, 'description' => false, 'canonical' => false, 'hreflang' => false, 'social' => true, 'jsonld' => true]);
+// Photos are 4:5, so these sizes keep that shape for core's srcset.
+osc_add_theme_support('image-sizes', ['thumbnail' => '480x600', 'preview' => '960x1200', 'normal' => '1440x1800']);
 // The checkout places core's guest checkout part.
 osc_add_theme_support('guest-checkout');
 // Core pages are styled by css/core-pages.css, so core skips its own sheet.

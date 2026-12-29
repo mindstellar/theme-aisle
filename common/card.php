@@ -105,8 +105,6 @@ if (!function_exists('aisle_card')) {
         $url   = (string) ($listing['url'] ?? '#');
         $price = is_array($listing['price'] ?? null) ? $listing['price'] : null;
         $photo = $listing['photos'][0] ?? null;
-        $thumb = is_array($photo) ? (string) ($photo['preview'] ?? $photo['thumbnail'] ?? '') : '';
-        $small = is_array($photo) ? (string) ($photo['thumbnail'] ?? '') : '';
 
         $variants = $listing['product']['variants'] ?? [];
         $variant  = is_array($variants) && isset($variants[0]) && is_array($variants[0]) ? $variants[0] : [];
@@ -156,8 +154,14 @@ if (!function_exists('aisle_card')) {
         ?>
 <article class="card">
     <div class="ph">
-        <?php if ($thumb !== '') { ?>
-            <img src="<?php echo osc_esc_html($thumb); ?>"<?php if ($small !== '' && $small !== $thumb) { ?> srcset="<?php echo osc_esc_html($small); ?> 240w, <?php echo osc_esc_html($thumb); ?> 800w" sizes="<?php echo $eager ? '' : 'auto, '; ?>(min-width: 981px) <?php echo !empty($opts['catalogue']) ? 'min(218px, calc(25vw - 92px))' : 'min(289px, calc(25vw - 21.5px))'; ?>, (min-width: 701px) calc(33.33vw - 23px), calc(50vw - 22px)"<?php } ?> alt="" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
+        <?php $img = is_array($photo) ? osc_resource_image([
+            'photo'   => $photo,
+            'alt'     => '',
+            'loading' => $eager ? 'eager' : 'lazy',
+            'sizes'   => ($eager ? '' : 'auto, ') . '(min-width: 981px) ' . (!empty($opts['catalogue']) ? 'min(218px, calc(25vw - 92px))' : 'min(289px, calc(25vw - 21.5px))') . ', (min-width: 701px) calc(33.33vw - 23px), calc(50vw - 22px)',
+        ]) : ''; ?>
+        <?php if ($img !== '') { ?>
+            <?php echo $img; ?>
         <?php } else { ?>
             <span class="ph-none" aria-hidden="true"><svg class="ico"><use href="#i-bag"/></svg></span>
         <?php } ?>

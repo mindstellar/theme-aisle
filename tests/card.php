@@ -9,9 +9,10 @@
  */
 
 /**
- * aisle_card(): a card with a preview and a thumbnail offers both in srcset, and its sizes ends
- * with the phone width, so a phone loads the thumbnail. A card with several variants shows Choose options.
- * Usage:  php tests/card.php
+ * aisle_card(): a card prints its photo through core's osc_resource_image() with the photo's own sizes
+ * and a sizes hint that ends with the phone width. A card with several variants shows Choose options.
+ * Uses core's real helpers from SHOPCLASS_CORE.
+ * Usage:  SHOPCLASS_CORE=/path/to/shopclass php tests/card.php
  */
 
 define('AISLE_DIR', dirname(__DIR__));
@@ -47,6 +48,7 @@ function aisle_api(string $path, array $query = []): ?array
 
     return ['data' => $data];
 }
+require_once __DIR__ . '/lib/photo-helper.php';
 class View
 {
     public static function getInstance(): self
@@ -64,16 +66,22 @@ require_once AISLE_DIR . '/common/card.php';
 $html = aisle_card([
     'title'  => 'Mug',
     'url'    => '/mug',
-    'photos' => [['preview' => '/p/mug_preview.jpg', 'thumbnail' => '/p/mug_thumbnail.jpg']],
+    'photos' => [['preview' => '/p/mug_preview.jpg', 'thumbnail' => '/p/mug_thumbnail.jpg', 'sizes' => [
+        ['name' => 'thumbnail', 'url' => '/p/mug_thumbnail.jpg', 'width' => 480, 'height' => 600],
+        ['name' => 'preview', 'url' => '/p/mug_preview.jpg', 'width' => 960, 'height' => 1200],
+    ]]],
 ]);
-preg_match('/ srcset="([^"]*)" sizes="([^"]*)"/', $html, $m);
-$srcset = $m[1] ?? '';
-$sizes  = array_map('trim', explode(',', $m[2] ?? ''));
+preg_match('/<img src="([^"]*)" srcset="([^"]*)" sizes="([^"]*)" width="(\d+)" height="(\d+)" alt="" loading="lazy"/', $html, $m);
+$srcset = $m[2] ?? '';
+$sizes  = array_map('trim', explode(',', $m[3] ?? ''));
+$old    = aisle_card(['title' => 'Jug', 'url' => '/jug', 'photos' => [['preview' => '/p/jug_preview.jpg', 'thumbnail' => '/p/jug_thumbnail.jpg', 'normal' => '/p/jug.jpg', 'sizes' => []]]]);
 
 $checks = [
-    'srcset offers the thumbnail at 240w and the preview at 800w' => $srcset === '/p/mug_thumbnail.jpg 240w, /p/mug_preview.jpg 800w',
+    'srcset lists the real widths of the photo'                  => $srcset === '/p/mug_thumbnail.jpg 480w, /p/mug_preview.jpg 960w',
+    'src is the preview with its own size, the alt empty and lazy' => ($m[1] ?? '') === '/p/mug_preview.jpg' && ($m[4] ?? '') === '960' && ($m[5] ?? '') === '1200',
+    'a photo whose size core has not recorded shows its preview alone' => str_contains($old, '<img src="/p/jug_preview.jpg" alt=""') && !str_contains($old, 'srcset'),
     'sizes ends with the phone branch, two columns with gutters' => end($sizes) === 'calc(50vw - 22px)',
-    'the wider branches come first'                               => str_starts_with($m[2], 'auto, (min-width: 981px)'),
+    'the wider branches come first'                               => str_starts_with(($m[3] ?? ''), 'auto, (min-width: 981px)'),
 ];
 $one = aisle_card(['title' => 'Lamp', 'url' => '/lamp', 'product' => ['variants' => [['id' => 5, 'in_stock' => true]]]]);
 $many = aisle_card(['title' => 'Tee', 'url' => '/tee', 'product' => ['variants' => [['id' => 6, 'in_stock' => true], ['id' => 7, 'in_stock' => false]]]]);

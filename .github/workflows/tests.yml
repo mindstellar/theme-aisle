@@ -61,6 +61,8 @@ jobs:
         run: php tests/safe-url.php
 
       - name: Template checks
+        env:
+          SHOPCLASS_CORE: ${{ github.workspace }}/core
         run: php tests/checkout.php && php tests/details.php && php tests/report.php && php tests/order-card.php && php tests/card.php
 
       - name: Script checks

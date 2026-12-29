@@ -5,6 +5,7 @@
 ### Changed
 
 - Share tags and JSON-LD come from Shopclass 7.3; the theme no longer prints its own. Requires Shopclass 7.3.0.
+- Cards and the product page load the photo size that fits the screen. The theme suggests 4:5 photo sizes.
 
 ## 1.5.0
 
