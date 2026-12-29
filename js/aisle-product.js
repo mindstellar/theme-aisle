@@ -21,6 +21,7 @@
 
     /* With srcset set, changing src alone shows nothing new, so both change together. */
     function setSource(el, src, set) {
+      if (set && !el.sizes && el.clientWidth) el.sizes = el.clientWidth + 'px';
       if (set) el.srcset = set; else el.removeAttribute('srcset');
       el.src = src;
     }
@@ -209,6 +210,7 @@
       if (thumb) { thumb.click(); return; }
       var img = document.querySelector('.gallery [data-main] img');
       if (img && p.normal) {
+        if (p.srcset && !img.sizes && img.clientWidth) img.sizes = img.clientWidth + 'px';
         if (p.srcset) img.srcset = p.srcset; else img.removeAttribute('srcset');
         img.src = p.normal;
       }

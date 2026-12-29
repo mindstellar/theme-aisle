@@ -56,8 +56,6 @@ foreach ($aisle_state['meta'] as $aisle_id => $aisle_vs) {
 
 $aisle_query = aisle_catalogue_query($aisle_state);
 $aisle_res   = aisle_api('listings', $aisle_query);
-// The head reuses this list for its ItemList when it asks for the same page.
-$GLOBALS['aisle_catalogue'] = [$aisle_query, $aisle_res];
 $aisle_items = array_values(array_filter((array) ($aisle_res['data'] ?? []), 'is_array'));
 $aisle_total = (int) ($aisle_res['meta']['total'] ?? count($aisle_items));
 $aisle_pages = max(1, (int) ($aisle_res['meta']['pages'] ?? (int) ceil($aisle_total / aisle_per_page())));
