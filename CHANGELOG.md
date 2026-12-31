@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1
+
+### Fixed
+
+- A child theme that calls `aisle_account_nav()` works again. The function is deprecated.
+- Pay, Cancel and Track work again on a child theme's own copy of an orders page.
+
 ## 1.5.0
 
 ### Changed

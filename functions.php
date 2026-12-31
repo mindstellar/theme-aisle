@@ -61,6 +61,7 @@ require_once AISLE_DIR . '/cart/module.php';
 require_once AISLE_DIR . '/sections.php';
 require_once AISLE_DIR . '/inc/text.php';
 require_once AISLE_DIR . '/inc/account-menu.php';
+require_once AISLE_DIR . '/inc/deprecated.php';
 
 if (!OC_ADMIN) {
     osc_add_filter('scripts_defer', static fn () => true);

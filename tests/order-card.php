@@ -158,6 +158,9 @@ $page = static function (array $params, array $answers): array {
 
     return [(string) ob_get_clean(), http_response_code(), $GLOBALS['testReads']];
 };
+$GLOBALS['testEnqueued'] = [];
+$card('stripe');
+$cardEnqueued = $GLOBALS['testEnqueued'];
 $guestOrder = ['id' => 7, 'number' => '#7', 'kind' => 'goods', 'status' => 'pending', 'buyer' => ['email' => 'anna<b>@example.com', 'name' => 'Anna', 'guest' => true], 'gateway' => ['id' => 'stripe', 'name' => 'Card'], 'can_pay' => true, 'can_cancel' => true, 'lines' => [
     ['kind' => 'item', 'title' => 'Mug', 'qty' => 1, 'listing' => ['id' => 4], 'amount' => ['formatted' => '10']],
 ]];
@@ -225,7 +228,8 @@ $checks += [
     'a free order reads Cancelled' => str_contains($card('none'), 'Cancelled') && !str_contains($card('none'), 'Refunded'),
     'a paid order reads Refunded'  => str_contains($card('stripe'), 'Refunded') && !str_contains($card('stripe'), 'Cancelled'),
     'a guest with a key gets the sign-in page too: the link opens core\'s page' => str_contains($keyed, 'Sign in to see your order.') && $keyedReads === [] && !str_contains($keyed, 'data-order='),
-    'a signed-in buyer\'s order page loads core\'s pay and cancel script' => $mineEnqueued === ['osc-order-actions'] && str_contains($mineHtml, 'data-order='),
+    'the card loads core\'s pay and cancel script, so a child theme\'s own page has it' => $cardEnqueued === ['osc-order-actions'],
+    'a signed-in buyer\'s order page loads core\'s pay and cancel script' => array_unique($mineEnqueued) === ['osc-order-actions'] && str_contains($mineHtml, 'data-order='),
     'no key and no sign-in is the sign-in page, with no read' => str_contains($bare, 'Sign in to see your order.') && $bareReads === [] && !str_contains($bare, 'data-order='),
 ];
 $failed = 0;

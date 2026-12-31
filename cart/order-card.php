@@ -242,6 +242,8 @@ if (!function_exists('aisle_order_card')) {
             $retPills[] = ['off', __('Partly refunded', 'aisle')];
         }
 
+        // Core's pay, cancel and tracking script; it is loaded once, however many cards a page has.
+        osc_enqueue_script('osc-order-actions');
         ob_start();
         ?>
 <article class="order" id="order-<?php echo $id; ?>" data-order="<?php echo $id; ?>" data-status="<?php echo osc_esc_html($status); ?>">
